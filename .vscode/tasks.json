@@ -1,0 +1,33 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Trafexa: Web",
+      "type": "npm",
+      "script": "dev:web",
+      "isBackground": true,
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "label": "Trafexa: Mobile",
+      "type": "npm",
+      "script": "dev:mobile",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Trafexa: Supabase start",
+      "type": "npm",
+      "script": "supabase:start",
+      "problemMatcher": []
+    },
+    {
+      "label": "Trafexa: Verify",
+      "type": "npm",
+      "script": "verify",
+      "problemMatcher": "$tsc",
+      "group": { "kind": "test", "isDefault": true }
+    }
+  ]
+}

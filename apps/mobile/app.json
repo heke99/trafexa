@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Trafexa Driver",
+    "slug": "trafexa-driver",
+    "scheme": "trafexa",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.trafexa.driver",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Trafexa använder din position under aktiva transportuppdrag.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Trafexa använder bakgrundsposition under aktiva uppdrag.",
+        "NSCameraUsageDescription": "Trafexa använder kameran för leveransbevis och avvikelser."
+      }
+    },
+    "android": {
+      "package": "com.trafexa.driver",
+      "permissions": ["ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION", "ACCESS_BACKGROUND_LOCATION", "CAMERA"]
+    },
+    "plugins": ["expo-router", "expo-secure-store", "expo-location", "expo-camera"],
+    "experiments": { "typedRoutes": true }
+  }
+}

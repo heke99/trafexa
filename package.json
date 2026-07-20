@@ -1,0 +1,35 @@
+{
+  "name": "trafexa",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Trafexa global transport orchestration platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace=@trafexa/web",
+    "dev:web": "npm run dev --workspace=@trafexa/web",
+    "dev:mobile": "npm run start --workspace=@trafexa/mobile",
+    "build": "npm run build --workspace=@trafexa/domain && npm run build --workspace=@trafexa/api && npm run build --workspace=@trafexa/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:contracts": "node --experimental-strip-types --test tests/*contract.test.mjs",
+    "check": "npm run test && npm run typecheck",
+    "format": "prettier --write .",
+    "supabase:start": "npx --yes supabase start",
+    "supabase:reset": "npx --yes supabase db reset",
+    "supabase:types": "npx --yes supabase gen types typescript --local > packages/api/src/database.types.ts",
+    "doctor": "node scripts/project-doctor.mjs",
+    "verify": "npm run test && npm run typecheck && npm run build",
+    "supabase:status": "npx --yes supabase status",
+    "supabase:stop": "npx --yes supabase stop"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.2"
+  }
+}

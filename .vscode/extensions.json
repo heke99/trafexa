@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "supabase.vscode-supabase-extension",
+    "expo.vscode-expo-tools",
+    "ms-azuretools.vscode-docker"
+  ]
+}
