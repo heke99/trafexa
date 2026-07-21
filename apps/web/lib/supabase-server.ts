@@ -11,11 +11,13 @@ export async function createServerSupabase() {
       getAll: () => cookieStore.getAll(),
       setAll: (values) => {
         try {
-          values.forEach(({ name, value, options }) => cookieStore.set(name, value, options));
+          values.forEach(({ name, value, options }) =>
+            cookieStore.set(name, value, options),
+          );
         } catch {
           // Server Components cannot always mutate cookies; proxy.ts refreshes sessions.
         }
-      }
-    }
+      },
+    },
   });
 }

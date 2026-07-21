@@ -1,6 +1,6 @@
 {
   "name": "trafexa",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Trafexa global transport orchestration platform",
   "workspaces": [
@@ -8,7 +8,7 @@
     "packages/*"
   ],
   "engines": {
-    "node": ">=22.0.0"
+    "node": "22.x"
   },
   "scripts": {
     "dev": "npm run dev --workspace=@trafexa/web",
@@ -18,18 +18,37 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:contracts": "node --experimental-strip-types --test tests/*contract.test.mjs",
-    "check": "npm run test && npm run typecheck",
+    "openapi:check": "node scripts/check-openapi.mjs",
+    "routes:check": "node scripts/check-route-parity.mjs",
+    "security:check": "node scripts/check-production-security.mjs",
+    "check": "npm run test && npm run typecheck && npm run openapi:check && npm run routes:check && npm run security:check",
     "format": "prettier --write .",
-    "supabase:start": "npx --yes supabase start",
-    "supabase:reset": "npx --yes supabase db reset",
-    "supabase:types": "npx --yes supabase gen types typescript --local > packages/api/src/database.types.ts",
+    "format:check": "prettier --check .",
+    "supabase:login": "npx --yes supabase login",
+    "supabase:link": "npx --yes supabase link --project-ref $SUPABASE_PROJECT_REF",
+    "supabase:push": "npx --yes supabase db push --linked --include-all",
+    "supabase:types": "npx --yes supabase gen types typescript --linked > packages/api/src/database.types.ts",
+    "supabase:deploy:functions": "npx --yes supabase functions deploy webhook-worker --no-verify-jwt && npx --yes supabase functions deploy notification-worker --no-verify-jwt && npx --yes supabase functions deploy document-worker --no-verify-jwt",
+    "cloud:verify": "bash scripts/cloud-db-verify.sh",
+    "expo:check": "npm exec --workspace=@trafexa/mobile expo install --check",
     "doctor": "node scripts/project-doctor.mjs",
-    "verify": "npm run test && npm run typecheck && npm run build",
-    "supabase:status": "npx --yes supabase status",
-    "supabase:stop": "npx --yes supabase stop"
+    "verify": "npm run format:check && npm run lint && npm run test && npm run typecheck && npm run sql:check && npm run openapi:check && npm run routes:check && npm run security:check && npm run build && npm run expo:check",
+    "lint": "eslint .",
+    "sql:check": "node scripts/check-sql.mjs",
+    "cloud:test:concurrency": "node scripts/cloud-concurrency-test.mjs",
+    "cloud:test:tenant": "node scripts/cloud-tenant-isolation-test.mjs",
+    "backup:verify": "bash scripts/verify-backup-restore.sh",
+    "audit:production": "npm audit --omit=dev --audit-level=high"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.7.0",
+    "globals": "^17.7.0",
+    "libpg-query": "^17.7.4",
     "prettier": "^3.6.2",
-    "typescript": "^5.9.2"
-  }
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.65.0",
+    "yaml": "^2.8.1"
+  },
+  "packageManager": "npm@10.9.2"
 }

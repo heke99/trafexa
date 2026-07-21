@@ -25,19 +25,19 @@ Transportorder
 
 Plattformen ska koppla samman:
 
-* transportköpare,
-* transportledning,
-* egna förare,
-* externa åkerier,
-* underleverantörer,
-* slutkunder,
-* lager och terminaler,
-* ERP-system,
-* TMS,
-* WMS,
-* ekonomisystem,
-* telematiksystem,
-* kart- och ruttjänster.
+- transportköpare,
+- transportledning,
+- egna förare,
+- externa åkerier,
+- underleverantörer,
+- slutkunder,
+- lager och terminaler,
+- ERP-system,
+- TMS,
+- WMS,
+- ekonomisystem,
+- telematiksystem,
+- kart- och ruttjänster.
 
 Systemet ska byggas som ett integrations- och automationslager ovanpå kundens befintliga system. Kunden ska inte behöva byta ERP, TMS eller WMS för att använda plattformen.
 
@@ -51,11 +51,11 @@ Den centrala produktdefinitionen är:
 
 Produkten ska inte primärt marknadsföras som:
 
-* ännu ett traditionellt TMS,
-* ett kartverktyg,
-* en enkel förarapp,
-* ett generiskt AI-system,
-* enbart ett bokningssystem.
+- ännu ett traditionellt TMS,
+- ett kartverktyg,
+- en enkel förarapp,
+- ett generiskt AI-system,
+- enbart ett bokningssystem.
 
 Den ska positioneras som:
 
@@ -67,16 +67,16 @@ Alternativ formulering:
 
 De viktigaste kommersiella fördelarna är:
 
-* färre manuella beslut,
-* färre telefonsamtal,
-* mindre dubbelregistrering,
-* snabbare tilldelning,
-* färre fel,
-* högre kapacitetsutnyttjande,
-* mindre tomkörning,
-* bättre kundinformation,
-* snabbare fakturering,
-* full spårbarhet.
+- färre manuella beslut,
+- färre telefonsamtal,
+- mindre dubbelregistrering,
+- snabbare tilldelning,
+- färre fel,
+- högre kapacitetsutnyttjande,
+- mindre tomkörning,
+- bättre kundinformation,
+- snabbare fakturering,
+- full spårbarhet.
 
 ---
 
@@ -84,48 +84,48 @@ De viktigaste kommersiella fördelarna är:
 
 ## 3.1 Transport- och logistikföretag
 
-* bud- och expressbolag,
-* åkerier,
-* regional distribution,
-* last-mile,
-* kyl- och frystransporter,
-* maskintransporter,
-* bygg- och materialtransporter,
-* avfall och återvinning,
-* reservdelslogistik,
-* bärgning och vägassistans.
+- bud- och expressbolag,
+- åkerier,
+- regional distribution,
+- last-mile,
+- kyl- och frystransporter,
+- maskintransporter,
+- bygg- och materialtransporter,
+- avfall och återvinning,
+- reservdelslogistik,
+- bärgning och vägassistans.
 
 ## 3.2 Transportköpare
 
-* grossister,
-* byggföretag,
-* industri,
-* e-handel,
-* kommunala bolag,
-* lager,
-* terminaler,
-* 3PL-företag,
-* fastighets- och servicekoncerner.
+- grossister,
+- byggföretag,
+- industri,
+- e-handel,
+- kommunala bolag,
+- lager,
+- terminaler,
+- 3PL-företag,
+- fastighets- och servicekoncerner.
 
 ## 3.3 Offentliga och entreprenadbaserade verksamheter
 
-* kommunala transportuppdrag,
-* snöröjning,
-* avfallshantering,
-* vägunderhåll,
-* serviceentreprenader,
-* beredskapsuppdrag.
+- kommunala transportuppdrag,
+- snöröjning,
+- avfallshantering,
+- vägunderhåll,
+- serviceentreprenader,
+- beredskapsuppdrag.
 
 ## 3.4 Programvaruföretag
 
 Andra programvaruleverantörer ska kunna använda:
 
-* transport-API,
-* dispatch-API,
-* white-label webbportal,
-* white-label mobilapp,
-* webhookmotor,
-* inbyggd transportorkestrering.
+- transport-API,
+- dispatch-API,
+- white-label webbportal,
+- white-label mobilapp,
+- webhookmotor,
+- inbyggd transportorkestrering.
 
 ---
 
@@ -137,60 +137,60 @@ Systemet ska byggas som:
 
 Det ska finnas:
 
-* en gemensam kodbas,
-* en gemensam domänmodell,
-* ett gemensamt API,
-* samma webbapplikation,
-* samma mobilapp,
-* samma säkerhetsmodell,
-* samma auditmodell.
+- en gemensam kodbas,
+- en gemensam domänmodell,
+- ett gemensamt API,
+- samma webbapplikation,
+- samma mobilapp,
+- samma säkerhetsmodell,
+- samma auditmodell.
 
 Skillnader mellan kunder ska styras av:
 
-* företagskonfiguration,
-* aktiverade moduler,
-* workflows,
-* dispatchregler,
-* matchningsregler,
-* statusmallar,
-* formulärmallar,
-* dokumentkrav,
-* behörigheter,
-* språk,
-* integrationer,
-* notifieringsmallar,
-* branschpaket.
+- företagskonfiguration,
+- aktiverade moduler,
+- workflows,
+- dispatchregler,
+- matchningsregler,
+- statusmallar,
+- formulärmallar,
+- dokumentkrav,
+- behörigheter,
+- språk,
+- integrationer,
+- notifieringsmallar,
+- branschpaket.
 
 Det ska inte byggas separata kodbaser för exempelvis Bring, byggföretag, kommuner eller 3PL.
 
 ## 4.1 Det som får vara konfigurerbart
 
-* acceptanstid,
-* dispatchstrategi,
-* geografisk radie,
-* poängvikter,
-* kvalificeringsregler,
-* eskaleringsregler,
-* statusflöden,
-* obligatoriska dokument,
-* notifieringar,
-* formulär,
-* prisregler,
-* godkännandeflöden,
-* integrationsinställningar.
+- acceptanstid,
+- dispatchstrategi,
+- geografisk radie,
+- poängvikter,
+- kvalificeringsregler,
+- eskaleringsregler,
+- statusflöden,
+- obligatoriska dokument,
+- notifieringar,
+- formulär,
+- prisregler,
+- godkännandeflöden,
+- integrationsinställningar.
 
 ## 4.2 Det som aldrig får vara fritt konfigurerbart
 
-* tenantisolering,
-* RLS,
-* transaktionssäker acceptans,
-* databasconstraints,
-* idempotens,
-* auditlogg,
-* säkerhetskontroller,
-* webhooksignering,
-* ekonomisk versionshantering,
-* grundläggande dataintegritet.
+- tenantisolering,
+- RLS,
+- transaktionssäker acceptans,
+- databasconstraints,
+- idempotens,
+- auditlogg,
+- säkerhetskontroller,
+- webhooksignering,
+- ekonomisk versionshantering,
+- grundläggande dataintegritet.
 
 ---
 
@@ -208,96 +208,96 @@ Den ska innehålla följande portaler.
 
 Transportledningen ska kunna:
 
-* se alla transporter på karta och i lista,
-* se nya, erbjudna, accepterade och aktiva uppdrag,
-* se förseningar och avvikelser,
-* skapa och redigera transportorder,
-* starta och stoppa dispatch,
-* direktilldela transporter,
-* omfördela transporter,
-* se vilka som fått erbjudanden,
-* se varför kandidater kvalificerades eller exkluderades,
-* följa förare och fordon,
-* kommunicera med förare och åkerier,
-* hantera dokument och leveransbevis,
-* skapa och granska fakturaunderlag,
-* se KPI:er och rapporter.
+- se alla transporter på karta och i lista,
+- se nya, erbjudna, accepterade och aktiva uppdrag,
+- se förseningar och avvikelser,
+- skapa och redigera transportorder,
+- starta och stoppa dispatch,
+- direktilldela transporter,
+- omfördela transporter,
+- se vilka som fått erbjudanden,
+- se varför kandidater kvalificerades eller exkluderades,
+- följa förare och fordon,
+- kommunicera med förare och åkerier,
+- hantera dokument och leveransbevis,
+- skapa och granska fakturaunderlag,
+- se KPI:er och rapporter.
 
 ### Företagsadministration
 
 Företagsadministratören ska kunna hantera:
 
-* företagsuppgifter,
-* språk och region,
-* användare,
-* roller,
-* depåer,
-* verksamhetsområden,
-* förare,
-* fordon,
-* släp,
-* certifikat,
-* dispatchregler,
-* workflows,
-* transporttyper,
-* dokumentkrav,
-* notifieringsmallar,
-* prisavtal,
-* integrationer,
-* API-nycklar,
-* webhooks,
-* abonnemang.
+- företagsuppgifter,
+- språk och region,
+- användare,
+- roller,
+- depåer,
+- verksamhetsområden,
+- förare,
+- fordon,
+- släp,
+- certifikat,
+- dispatchregler,
+- workflows,
+- transporttyper,
+- dokumentkrav,
+- notifieringsmallar,
+- prisavtal,
+- integrationer,
+- API-nycklar,
+- webhooks,
+- abonnemang.
 
 ### Kundportal
 
 Transportkunden ska kunna:
 
-* boka transport,
-* använda bokningsmallar,
-* importera flera transporter,
-* följa transporter,
-* se ETA,
-* se karta,
-* se status och historik,
-* kommunicera med transportledning,
-* hämta leveransbevis,
-* hantera dokument,
-* se fakturor och fakturaunderlag,
-* hantera API och webhooks.
+- boka transport,
+- använda bokningsmallar,
+- importera flera transporter,
+- följa transporter,
+- se ETA,
+- se karta,
+- se status och historik,
+- kommunicera med transportledning,
+- hämta leveransbevis,
+- hantera dokument,
+- se fakturor och fakturaunderlag,
+- hantera API och webhooks.
 
 ### Åkeriportal
 
 Externa åkerier ska kunna:
 
-* hantera företagsuppgifter,
-* administrera förare,
-* administrera fordon och släp,
-* registrera tillgänglighet,
-* hantera certifikat,
-* ta emot transporterbjudanden,
-* acceptera eller avvisa,
-* tilldela accepterat uppdrag till egen förare,
-* följa transporter,
-* ladda upp dokument,
-* se avräkning,
-* se SLA och prestation.
+- hantera företagsuppgifter,
+- administrera förare,
+- administrera fordon och släp,
+- registrera tillgänglighet,
+- hantera certifikat,
+- ta emot transporterbjudanden,
+- acceptera eller avvisa,
+- tilldela accepterat uppdrag till egen förare,
+- följa transporter,
+- ladda upp dokument,
+- se avräkning,
+- se SLA och prestation.
 
 ### Plattformsadministration
 
 Plattformsägaren ska kunna hantera:
 
-* alla tenants,
-* abonnemang,
-* användning,
-* feature flags,
-* systemstatus,
-* integrationer,
-* säkerhetsincidenter,
-* supportåtkomst,
-* datalagringsregioner,
-* språkpaket,
-* systemkonfiguration,
-* drift och köer.
+- alla tenants,
+- abonnemang,
+- användning,
+- feature flags,
+- systemstatus,
+- integrationer,
+- säkerhetsincidenter,
+- supportåtkomst,
+- datalagringsregioner,
+- språkpaket,
+- systemkonfiguration,
+- drift och köer.
 
 ---
 
@@ -309,49 +309,49 @@ En PWA kan finnas som reserv, men får inte vara den primära förarlösningen.
 
 Mobilappen ska innehålla:
 
-* säker inloggning,
-* biometrisk upplåsning,
-* företags- och arbetsyteval,
-* arbetspass,
-* tillgänglig eller ej tillgänglig,
-* uppdragserbjudanden,
-* nedräkning,
-* acceptera eller avvisa,
-* avvisningsorsaker,
-* kommande uppdrag,
-* dagens rutt,
-* navigation,
-* transportinstruktioner,
-* kontaktuppgifter,
-* dokument,
-* GPS-spårning,
-* geofencing,
-* statusuppdateringar,
-* intern chatt,
-* kamera,
-* fotodokumentation,
-* streckkod och QR-kod,
-* signatur,
-* leveransbevis,
-* skade- och avvikelserapportering,
-* transporthistorik,
-* offlinehantering.
+- säker inloggning,
+- biometrisk upplåsning,
+- företags- och arbetsyteval,
+- arbetspass,
+- tillgänglig eller ej tillgänglig,
+- uppdragserbjudanden,
+- nedräkning,
+- acceptera eller avvisa,
+- avvisningsorsaker,
+- kommande uppdrag,
+- dagens rutt,
+- navigation,
+- transportinstruktioner,
+- kontaktuppgifter,
+- dokument,
+- GPS-spårning,
+- geofencing,
+- statusuppdateringar,
+- intern chatt,
+- kamera,
+- fotodokumentation,
+- streckkod och QR-kod,
+- signatur,
+- leveransbevis,
+- skade- och avvikelserapportering,
+- transporthistorik,
+- offlinehantering.
 
 ## 6.1 Pushnotiser
 
 Mobilappen ska få notiser för:
 
-* nytt uppdrag,
-* erbjudande som snart löper ut,
-* accepterat uppdrag,
-* ändrat uppdrag,
-* avbrutet uppdrag,
-* nytt meddelande,
-* ruttändring,
-* försening,
-* saknat leveransbevis,
-* certifikat som löper ut,
-* eskalering.
+- nytt uppdrag,
+- erbjudande som snart löper ut,
+- accepterat uppdrag,
+- ändrat uppdrag,
+- avbrutet uppdrag,
+- nytt meddelande,
+- ruttändring,
+- försening,
+- saknat leveransbevis,
+- certifikat som löper ut,
+- eskalering.
 
 Pushnotisen får aldrig vara den slutliga sanningskällan. Appen ska alltid hämta aktuellt tillstånd från API:t innan en kritisk åtgärd.
 
@@ -359,15 +359,15 @@ Pushnotisen får aldrig vara den slutliga sanningskällan. Appen ska alltid häm
 
 Appen ska lokalt lagra:
 
-* aktiva uppdrag,
-* stopp,
-* adresser,
-* instruktioner,
-* dokument,
-* ännu inte synkroniserade statusar,
-* GPS-händelser,
-* foton,
-* signaturer.
+- aktiva uppdrag,
+- stopp,
+- adresser,
+- instruktioner,
+- dokument,
+- ännu inte synkroniserade statusar,
+- GPS-händelser,
+- foton,
+- signaturer.
 
 Varje offlinehändelse ska innehålla:
 
@@ -390,19 +390,19 @@ Servern avgör om händelsen fortfarande är giltig när den synkroniseras.
 
 Vid onboarding ska företaget välja:
 
-* standardspråk,
-* land,
-* tidszon,
-* valuta,
-* datumformat,
-* tidformat,
-* 12- eller 24-timmarsformat,
-* veckans första dag,
-* måttenhetssystem,
-* viktmått,
-* avståndsmått,
-* temperaturmått,
-* telefonlandsnummer.
+- standardspråk,
+- land,
+- tidszon,
+- valuta,
+- datumformat,
+- tidformat,
+- 12- eller 24-timmarsformat,
+- veckans första dag,
+- måttenhetssystem,
+- viktmått,
+- avståndsmått,
+- temperaturmått,
+- telefonlandsnummer.
 
 Första versionen ska minst stödja:
 
@@ -415,23 +415,23 @@ en-GB
 
 Företagets valda språk ska som standard styra:
 
-* webbapplikationen,
-* mobilappen,
-* användarinbjudningar,
-* e-post,
-* SMS,
-* pushnotiser,
-* dokumentmallar,
-* rapporter,
-* kundportal,
-* åkeriportal,
-* systemmeddelanden,
-* statusvisning.
+- webbapplikationen,
+- mobilappen,
+- användarinbjudningar,
+- e-post,
+- SMS,
+- pushnotiser,
+- dokumentmallar,
+- rapporter,
+- kundportal,
+- åkeriportal,
+- systemmeddelanden,
+- statusvisning.
 
 Företaget ska kunna välja:
 
-* tvinga samma språk för alla användare,
-* tillåta individuella språkval.
+- tvinga samma språk för alla användare,
+- tillåta individuella språkval.
 
 Prioritetsordningen ska vara:
 
@@ -462,11 +462,11 @@ Gränssnittet översätter sedan koderna till rätt språk.
 
 Fritext ska:
 
-* sparas i originalspråk,
-* märkas med språk,
-* kunna maskinöversättas,
-* alltid behålla originaltexten,
-* markeras när texten är automatiskt översatt.
+- sparas i originalspråk,
+- märkas med språk,
+- kunna maskinöversättas,
+- alltid behålla originaltexten,
+- markeras när texten är automatiskt översatt.
 
 Kritiska säkerhetsinstruktioner ska även representeras genom standardiserade koder.
 
@@ -478,93 +478,93 @@ Onboarding ska vara stegvis.
 
 ## Steg 1: Företag
 
-* juridiskt namn,
-* handelsnamn,
-* registreringsnummer,
-* skattenummer,
-* adress,
-* faktureringsuppgifter,
-* land.
+- juridiskt namn,
+- handelsnamn,
+- registreringsnummer,
+- skattenummer,
+- adress,
+- faktureringsuppgifter,
+- land.
 
 ## Steg 2: Språk och region
 
-* standardspråk,
-* tidszon,
-* valuta,
-* måttenheter,
-* datumformat,
-* tidformat.
+- standardspråk,
+- tidszon,
+- valuta,
+- måttenheter,
+- datumformat,
+- tidformat.
 
 ## Steg 3: Verksamhet
 
-* transporttyper,
-* egna förare,
-* externa transportörer,
-* fordon,
-* depåer,
-* verksamhetsområden,
-* öppettider.
+- transporttyper,
+- egna förare,
+- externa transportörer,
+- fordon,
+- depåer,
+- verksamhetsområden,
+- öppettider.
 
 ## Steg 4: Arbetsflöden
 
-* transportstatusar,
-* obligatoriska steg,
-* signaturkrav,
-* fotokrav,
-* dokumentkrav,
-* avvikelseflöden.
+- transportstatusar,
+- obligatoriska steg,
+- signaturkrav,
+- fotokrav,
+- dokumentkrav,
+- avvikelseflöden.
 
 ## Steg 5: Dispatch
 
-* direkt tilldelning,
-* broadcast,
-* sekventiell dispatch,
-* dispatch i vågor,
-* acceptanstid,
-* geografisk radie,
-* poängvikter,
-* eskalering.
+- direkt tilldelning,
+- broadcast,
+- sekventiell dispatch,
+- dispatch i vågor,
+- acceptanstid,
+- geografisk radie,
+- poängvikter,
+- eskalering.
 
 ## Steg 6: Integrationer
 
-* ERP,
-* TMS,
-* WMS,
-* ekonomisystem,
-* telematik,
-* REST API,
-* webhooks,
-* SFTP,
-* filimport.
+- ERP,
+- TMS,
+- WMS,
+- ekonomisystem,
+- telematik,
+- REST API,
+- webhooks,
+- SFTP,
+- filimport.
 
 ## Steg 7: Kommunikation
 
-* e-postavsändare,
-* SMS-avsändare,
-* push,
-* mallar,
-* reservkanaler,
-* språk.
+- e-postavsändare,
+- SMS-avsändare,
+- push,
+- mallar,
+- reservkanaler,
+- språk.
 
 ## Steg 8: Personal och resurser
 
-* användare,
-* förare,
-* fordon,
-* släp,
-* roller,
-* certifikat.
+- användare,
+- förare,
+- fordon,
+- släp,
+- roller,
+- certifikat.
 
 ## Steg 9: Test och aktivering
 
-* skapa testtransport,
-* skicka testerbjudande,
-* acceptera via mobilapp,
-* genomföra statusflöde,
-* skapa leveransbevis,
-* verifiera webhook,
-* verifiera integration,
-* aktivera produktion.
+- skapa testtransport,
+- skicka testerbjudande,
+- acceptera via mobilapp,
+- genomföra statusflöde,
+- skapa leveransbevis,
+- verifiera webhook,
+- verifiera integration,
+- aktivera produktion.
 
 ---
 
@@ -574,27 +574,27 @@ Alla kundtyper ska använda samma grundmodell.
 
 Kärnan ska innehålla:
 
-* organisation,
-* kund,
-* order,
-* transport,
-* sändning,
-* stopp,
-* plats,
-* tidsfönster,
-* förare,
-* fordon,
-* släp,
-* transportör,
-* kapacitet,
-* krav,
-* erbjudande,
-* tilldelning,
-* status,
-* dokument,
-* leveransbevis,
-* pris,
-* händelser.
+- organisation,
+- kund,
+- order,
+- transport,
+- sändning,
+- stopp,
+- plats,
+- tidsfönster,
+- förare,
+- fordon,
+- släp,
+- transportör,
+- kapacitet,
+- krav,
+- erbjudande,
+- tilldelning,
+- status,
+- dokument,
+- leveransbevis,
+- pris,
+- händelser.
 
 Branschspecifika krav ska läggas ovanpå kärnan.
 
@@ -602,30 +602,30 @@ Exempel:
 
 ### Kranbil
 
-* lyftkapacitet,
-* räckvidd,
-* stödben,
-* etableringsyta.
+- lyftkapacitet,
+- räckvidd,
+- stödben,
+- etableringsyta.
 
 ### Kyltransport
 
-* temperaturintervall,
-* temperaturgivare,
-* kylklass.
+- temperaturintervall,
+- temperaturgivare,
+- kylklass.
 
 ### ADR
 
-* UN-nummer,
-* faroklass,
-* förarbehörighet,
-* fordonsgodkännande.
+- UN-nummer,
+- faroklass,
+- förarbehörighet,
+- fordonsgodkännande.
 
 ### Snöröjning
 
-* arbetsområde,
-* plogtyp,
-* saltkapacitet,
-* inställelsetid.
+- arbetsområde,
+- plogtyp,
+- saltkapacitet,
+- inställelsetid.
 
 ---
 
@@ -664,13 +664,13 @@ partially_completed
 
 Varje statusövergång ska definiera:
 
-* vem som får utföra den,
-* vilka krav som måste vara uppfyllda,
-* vilken auditlogg som skapas,
-* vilka webhooks som skickas,
-* vilka notifieringar som skapas,
-* om ekonomiskt underlag påverkas,
-* om övergången kan korrigeras.
+- vem som får utföra den,
+- vilka krav som måste vara uppfyllda,
+- vilken auditlogg som skapas,
+- vilka webhooks som skickas,
+- vilka notifieringar som skapas,
+- om ekonomiskt underlag påverkas,
+- om övergången kan korrigeras.
 
 Felaktiga statusar ska inte skrivas över. En korrigeringshändelse ska skapas.
 
@@ -686,13 +686,13 @@ Ett workflow ska innehålla:
 
 Exempel:
 
-* order skapad,
-* order importerad,
-* lagerorder färdig,
-* akut transport skapad,
-* förare avbryter,
-* försening upptäcks,
-* leveransbevis saknas.
+- order skapad,
+- order importerad,
+- lagerorder färdig,
+- akut transport skapad,
+- förare avbryter,
+- försening upptäcks,
+- leveransbevis saknas.
 
 ## Villkor
 
@@ -753,12 +753,12 @@ Ingen accepterar
 
 ## Slutåtgärder
 
-* skicka webhook,
-* uppdatera ERP,
-* avisera kund,
-* skapa dokument,
-* skapa fakturaunderlag,
-* uppdatera KPI.
+- skicka webhook,
+- uppdatera ERP,
+- avisera kund,
+- skapa dokument,
+- skapa fakturaunderlag,
+- uppdatera KPI.
 
 Workflows ska versionshanteras så att befintliga transporter fortsätter använda den version som gällde när transporten skapades.
 
@@ -770,26 +770,26 @@ Matchningsmotorn ska först filtrera bort alla resurser som inte uppfyller oblig
 
 ## Hårda krav
 
-* fordonstyp,
-* släptyp,
-* vikt,
-* volym,
-* pallkapacitet,
-* temperatur,
-* ADR,
-* miljöklass,
-* certifieringar,
-* försäkringar,
-* tillstånd,
-* geografiskt område,
-* kundavtal,
-* tillgänglighet,
-* tidsfönster,
-* arbetstid,
-* maxavstånd,
-* tullkompetens,
-* specialutrustning,
-* språkkrav.
+- fordonstyp,
+- släptyp,
+- vikt,
+- volym,
+- pallkapacitet,
+- temperatur,
+- ADR,
+- miljöklass,
+- certifieringar,
+- försäkringar,
+- tillstånd,
+- geografiskt område,
+- kundavtal,
+- tillgänglighet,
+- tidsfönster,
+- arbetstid,
+- maxavstånd,
+- tullkompetens,
+- specialutrustning,
+- språkkrav.
 
 Resurser som inte uppfyller hårda krav får aldrig rankas eller erbjudas transporten.
 
@@ -797,18 +797,18 @@ Resurser som inte uppfyller hårda krav får aldrig rankas eller erbjudas transp
 
 Kvalificerade resurser kan rankas utifrån:
 
-* avstånd,
-* beräknad ankomsttid,
-* pris,
-* kapacitet,
-* historisk punktlighet,
-* acceptansgrad,
-* kundpreferens,
-* transportörsprestanda,
-* CO₂,
-* tomkörning,
-* arbetstidsrisk,
-* SLA-risk.
+- avstånd,
+- beräknad ankomsttid,
+- pris,
+- kapacitet,
+- historisk punktlighet,
+- acceptansgrad,
+- kundpreferens,
+- transportörsprestanda,
+- CO₂,
+- tomkörning,
+- arbetstidsrisk,
+- SLA-risk.
 
 Systemet ska kunna förklara varje beslut.
 
@@ -876,14 +876,14 @@ Systemet tilldelar automatiskt till kandidaten med bäst giltiga poäng.
 
 Budgivning ska vara en separat modul med:
 
-* sista svarstid,
-* budbelopp,
-* valuta,
-* kapacitetsbekräftelse,
-* villkor,
-* validering,
-* tilldelningsbeslut,
-* dokumenterad beslutsgrund.
+- sista svarstid,
+- budbelopp,
+- valuta,
+- kapacitetsbekräftelse,
+- villkor,
+- validering,
+- tilldelningsbeslut,
+- dokumenterad beslutsgrund.
 
 ---
 
@@ -938,39 +938,39 @@ Förlorande acceptansförsök ska returnera en stabil felkod:
 
 Systemet ska skilja mellan:
 
-* navigation,
-* ruttoptimering,
-* dispatchoptimering.
+- navigation,
+- ruttoptimering,
+- dispatchoptimering.
 
 Ruttmotorn ska kunna hantera:
 
-* flera stopp,
-* hämtning och leverans,
-* tidsfönster,
-* servicetid,
-* lastkapacitet,
-* vikt,
-* volym,
-* fordonsrestriktioner,
-* färjor,
-* miljözoner,
-* vägavgifter,
-* depåer,
-* raster,
-* förarens arbetstid,
-* omlastning,
-* returflöden,
-* samlastning.
+- flera stopp,
+- hämtning och leverans,
+- tidsfönster,
+- servicetid,
+- lastkapacitet,
+- vikt,
+- volym,
+- fordonsrestriktioner,
+- färjor,
+- miljözoner,
+- vägavgifter,
+- depåer,
+- raster,
+- förarens arbetstid,
+- omlastning,
+- returflöden,
+- samlastning.
 
 Systemet ska kunna:
 
-* skapa dagsrutter,
-* optimera stoppordning,
-* lägga till akutstopp,
-* räkna om vid försening,
-* föreslå omfördelning,
-* minimera tomkörning,
-* identifiera samlastning.
+- skapa dagsrutter,
+- optimera stoppordning,
+- lägga till akutstopp,
+- räkna om vid försening,
+- föreslå omfördelning,
+- minimera tomkörning,
+- identifiera samlastning.
 
 Kart- och ruttleverantören ska ligga bakom en intern adapter så att Google Maps, HERE eller Mapbox kan användas beroende på land eller kund.
 
@@ -1017,14 +1017,14 @@ Alla tenantägda tabeller ska ha en säker koppling till `organization_id`.
 
 Databasen ska vara sanningskällan för:
 
-* transportstatus,
-* erbjudanden,
-* tilldelningar,
-* ekonomi,
-* behörigheter,
-* audit,
-* dokumentmetadata,
-* integrationshändelser.
+- transportstatus,
+- erbjudanden,
+- tilldelningar,
+- ekonomi,
+- behörigheter,
+- audit,
+- dokumentmetadata,
+- integrationshändelser.
 
 ---
 
@@ -1032,103 +1032,103 @@ Databasen ska vara sanningskällan för:
 
 ## Plattform
 
-* organizations,
-* organization_units,
-* depots,
-* organization_members,
-* users,
-* roles,
-* permissions,
-* subscriptions,
-* entitlements,
-* configuration_versions.
+- organizations,
+- organization_units,
+- depots,
+- organization_members,
+- users,
+- roles,
+- permissions,
+- subscriptions,
+- entitlements,
+- configuration_versions.
 
 ## Fleet
 
-* drivers,
-* driver_availability,
-* driver_shifts,
-* vehicles,
-* trailers,
-* equipment,
-* certifications,
-* insurance_records.
+- drivers,
+- driver_availability,
+- driver_shifts,
+- vehicles,
+- trailers,
+- equipment,
+- certifications,
+- insurance_records.
 
 ## Transport
 
-* customers,
-* transport_orders,
-* shipments,
-* packages,
-* stops,
-* locations,
-* time_windows,
-* requirements,
-* transport_status_events.
+- customers,
+- transport_orders,
+- shipments,
+- packages,
+- stops,
+- locations,
+- time_windows,
+- requirements,
+- transport_status_events.
 
 ## Dispatch
 
-* dispatch_runs,
-* dispatch_candidates,
-* dispatch_offers,
-* offer_recipients,
-* assignments,
-* dispatch_escalations,
-* qualification_results,
-* ranking_results.
+- dispatch_runs,
+- dispatch_candidates,
+- dispatch_offers,
+- offer_recipients,
+- assignments,
+- dispatch_escalations,
+- qualification_results,
+- ranking_results.
 
 ## Tracking
 
-* driver_positions,
-* tracking_events,
-* geofences,
-* eta_updates,
-* route_snapshots.
+- driver_positions,
+- tracking_events,
+- geofences,
+- eta_updates,
+- route_snapshots.
 
 ## Dokument
 
-* document_records,
-* document_versions,
-* proof_of_delivery,
-* signatures,
-* incident_photos,
-* transport_documents.
+- document_records,
+- document_versions,
+- proof_of_delivery,
+- signatures,
+- incident_photos,
+- transport_documents.
 
 ## Ekonomi
 
-* rate_agreements,
-* rate_versions,
-* charge_lines,
-* customer_invoice_bases,
-* carrier_settlements,
-* adjustments,
-* disputes.
+- rate_agreements,
+- rate_versions,
+- charge_lines,
+- customer_invoice_bases,
+- carrier_settlements,
+- adjustments,
+- disputes.
 
 ## Integration
 
-* integration_clients,
-* api_credentials,
-* idempotency_records,
-* domain_events,
-* webhook_subscriptions,
-* webhook_deliveries,
-* import_jobs,
-* export_jobs,
-* adapter_configurations.
+- integration_clients,
+- api_credentials,
+- idempotency_records,
+- domain_events,
+- webhook_subscriptions,
+- webhook_deliveries,
+- import_jobs,
+- export_jobs,
+- adapter_configurations.
 
 ## Workflow
 
-* workflow_definitions,
-* workflow_versions,
-* workflow_triggers,
-* workflow_conditions,
-* workflow_steps,
-* workflow_transitions,
-* workflow_executions,
-* dispatch_policies,
-* ranking_policies,
-* escalation_policies,
-* industry_packs.
+- workflow_definitions,
+- workflow_versions,
+- workflow_triggers,
+- workflow_conditions,
+- workflow_steps,
+- workflow_transitions,
+- workflow_executions,
+- dispatch_policies,
+- ranking_policies,
+- escalation_policies,
+- industry_packs.
 
 ---
 
@@ -1160,15 +1160,15 @@ integration_service
 
 Grundregler:
 
-* förare ser endast egna erbjudanden och tilldelningar,
-* förare ser endast nödvändig transportdata,
-* kunder ser endast egna transporter,
-* åkerier ser endast egen organisation,
-* transportledning ser endast tillåtna depåer och regioner,
-* ekonomiroller behöver inte se full GPS-historik,
-* support har ingen permanent åtkomst,
-* supportåtkomst ska vara tidsbegränsad och loggad,
-* `service_role` får aldrig användas i klienten.
+- förare ser endast egna erbjudanden och tilldelningar,
+- förare ser endast nödvändig transportdata,
+- kunder ser endast egna transporter,
+- åkerier ser endast egen organisation,
+- transportledning ser endast tillåtna depåer och regioner,
+- ekonomiroller behöver inte se full GPS-historik,
+- support har ingen permanent åtkomst,
+- supportåtkomst ska vara tidsbegränsad och loggad,
+- `service_role` får aldrig användas i klienten.
 
 Behörigheter ska kontrolleras mot aktuell databasdata och inte enbart gamla JWT-claims.
 
@@ -1178,13 +1178,13 @@ Behörigheter ska kontrolleras mot aktuell databasdata och inte enbart gamla JWT
 
 Supabase Realtime Broadcast ska användas för:
 
-* nya erbjudanden,
-* acceptansresultat,
-* statusändringar,
-* kartuppdateringar,
-* avvikelser,
-* chatt,
-* kontrollcenter.
+- nya erbjudanden,
+- acceptansresultat,
+- statusändringar,
+- kartuppdateringar,
+- avvikelser,
+- chatt,
+- kontrollcenter.
 
 Privata kanaler kan exempelvis vara:
 
@@ -1198,14 +1198,14 @@ carrier:{carrier_id}
 
 GPS ska hanteras med:
 
-* adaptiv uppdateringsfrekvens,
-* tydlig start och stopp,
-* retention,
-* geofencing,
-* behörighetsstyrning,
-* integritetsregler,
-* offlinekö,
-* misstänkt manipulationsdetektering.
+- adaptiv uppdateringsfrekvens,
+- tydlig start och stopp,
+- retention,
+- geofencing,
+- behörighetsstyrning,
+- integritetsregler,
+- offlinekö,
+- misstänkt manipulationsdetektering.
 
 GPS ska inte sparas med maximal frekvens permanent om verksamheten inte kräver det.
 
@@ -1227,22 +1227,22 @@ https://api.produktnamn.com/v1
 
 Alla endpoints ska ha:
 
-* versionshantering,
-* autentisering,
-* scopes,
-* tenantidentifiering,
-* idempotens,
-* request-id,
-* korrelations-id,
-* validerade scheman,
-* standardiserade fel,
-* pagination,
-* filtrering,
-* sortering,
-* rate limiting,
-* audit,
-* OpenAPI 3.1-dokumentation,
-* sandboxmiljö.
+- versionshantering,
+- autentisering,
+- scopes,
+- tenantidentifiering,
+- idempotens,
+- request-id,
+- korrelations-id,
+- validerade scheman,
+- standardiserade fel,
+- pagination,
+- filtrering,
+- sortering,
+- rate limiting,
+- audit,
+- OpenAPI 3.1-dokumentation,
+- sandboxmiljö.
 
 ## Minsta API
 
@@ -1354,18 +1354,18 @@ Signering ska ske med HMAC-SHA256 över rå body och timestamp.
 
 ## Leveransregler
 
-* HTTPS,
-* unik event-id,
-* minst en gång-leverans,
-* exponential backoff,
-* timeout,
-* retry,
-* dead-letter,
-* leveranshistorik,
-* manuell replay,
-* roterbara hemligheter,
-* versionshanterade event,
-* mottagaren måste hantera dubletter.
+- HTTPS,
+- unik event-id,
+- minst en gång-leverans,
+- exponential backoff,
+- timeout,
+- retry,
+- dead-letter,
+- leveranshistorik,
+- manuell replay,
+- roterbara hemligheter,
+- versionshanterade event,
+- mottagaren måste hantera dubletter.
 
 ## Webhookkatalog
 
@@ -1432,16 +1432,16 @@ audit-exports
 
 Schemalagda jobb ska hantera:
 
-* utgångna erbjudanden,
-* dispatcheskalering,
-* saknade GPS-signaler,
-* SLA-risk,
-* saknade leveransbevis,
-* utgående certifikat,
-* misslyckade integrationer,
-* webhookretries,
-* datarensning,
-* rapportgenerering.
+- utgångna erbjudanden,
+- dispatcheskalering,
+- saknade GPS-signaler,
+- SLA-risk,
+- saknade leveransbevis,
+- utgående certifikat,
+- misslyckade integrationer,
+- webhookretries,
+- datarensning,
+- rapportgenerering.
 
 ---
 
@@ -1473,43 +1473,43 @@ Prioriterade integrationer:
 
 ## Fas 1
 
-* REST API,
-* webhooks,
-* CSV/XLSX,
-* SFTP,
-* generisk ERP-adapter,
-* e-postbaserad orderimport,
-* Fortnox,
-* Visma,
-* Business Central,
-* karttjänst,
-* SMS,
-* e-post,
-* push.
+- REST API,
+- webhooks,
+- CSV/XLSX,
+- SFTP,
+- generisk ERP-adapter,
+- e-postbaserad orderimport,
+- Fortnox,
+- Visma,
+- Business Central,
+- karttjänst,
+- SMS,
+- e-post,
+- push.
 
 ## Fas 2
 
-* SAP,
-* Dynamics 365,
-* Monitor ERP,
-* Jeeves,
-* Pyramid,
-* WMS-system,
-* TMS-system,
-* nShift,
-* telematikleverantörer,
-* fordonsdata,
-* färdskrivare.
+- SAP,
+- Dynamics 365,
+- Monitor ERP,
+- Jeeves,
+- Pyramid,
+- WMS-system,
+- TMS-system,
+- nShift,
+- telematikleverantörer,
+- fordonsdata,
+- färdskrivare.
 
 ## Fas 3
 
-* eCMR,
-* eFTI,
-* Peppol,
-* tullsystem,
-* transportbörser,
-* IoT-temperaturgivare,
-* internationella transportnätverk.
+- eCMR,
+- eFTI,
+- Peppol,
+- tullsystem,
+- transportbörser,
+- IoT-temperaturgivare,
+- internationella transportnätverk.
 
 ---
 
@@ -1528,28 +1528,28 @@ customer-exports
 
 Varje dokument ska ha:
 
-* organisation,
-* transport,
-* dokumenttyp,
-* uppladdare,
-* MIME-typ,
-* storlek,
-* checksumma,
-* versionsnummer,
-* originalspråk,
-* retention,
-* virusskanningsstatus.
+- organisation,
+- transport,
+- dokumenttyp,
+- uppladdare,
+- MIME-typ,
+- storlek,
+- checksumma,
+- versionsnummer,
+- originalspråk,
+- retention,
+- virusskanningsstatus.
 
 Leveransbevis kan innehålla:
 
-* mottagarnamn,
-* signatur,
-* foton,
-* GPS-position,
-* tidsstämpel,
-* avvikelse,
-* dokument,
-* streckkod.
+- mottagarnamn,
+- signatur,
+- foton,
+- GPS-position,
+- tidsstämpel,
+- avvikelse,
+- dokument,
+- streckkod.
 
 Dokument ska normalt versionshanteras och inte skrivas över.
 
@@ -1566,24 +1566,24 @@ Systemet ska kunna beräkna två separata ekonomiska flöden:
 
 Prisregler kan baseras på:
 
-* grundpris,
-* kilometer,
-* tid,
-* zon,
-* vikt,
-* volym,
-* stopp,
-* väntetid,
-* kväll,
-* helg,
-* express,
-* temperatur,
-* ADR,
-* bränsletillägg,
-* tullar,
-* färjor,
-* vägavgifter,
-* trängselskatt.
+- grundpris,
+- kilometer,
+- tid,
+- zon,
+- vikt,
+- volym,
+- stopp,
+- väntetid,
+- kväll,
+- helg,
+- express,
+- temperatur,
+- ADR,
+- bränsletillägg,
+- tullar,
+- färjor,
+- vägavgifter,
+- trängselskatt.
 
 Prisavtal ska versionshanteras.
 
@@ -1591,15 +1591,15 @@ En äldre transport får aldrig räknas om med ett senare prisavtal.
 
 Systemet ska stödja:
 
-* flera valutor,
-* kundvaluta,
-* transportörsvaluta,
-* valutakurser,
-* moms och lokala skatter,
-* manuella korrigeringar,
-* kreditnotor,
-* tvister,
-* godkännandeflöden.
+- flera valutor,
+- kundvaluta,
+- transportörsvaluta,
+- valutakurser,
+- moms och lokala skatter,
+- manuella korrigeringar,
+- kreditnotor,
+- tvister,
+- godkännandeflöden.
 
 ---
 
@@ -1609,25 +1609,25 @@ Första versionen ska använda privata transportörsnätverk per kund.
 
 Företaget ska hantera:
 
-* godkända åkerier,
-* avtal,
-* priser,
-* geografier,
-* certifikat,
-* prestation,
-* SLA.
+- godkända åkerier,
+- avtal,
+- priser,
+- geografier,
+- certifikat,
+- prestation,
+- SLA.
 
 En global gemensam transportörsmarknadsplats ska betraktas som en senare produktmodul.
 
 Den kräver:
 
-* KYB/KYC,
-* försäkringskontroll,
-* betalningsflöden,
-* tvister,
-* bedrägeriskydd,
-* rating,
-* marknadsplatsavtal.
+- KYB/KYC,
+- försäkringskontroll,
+- betalningsflöden,
+- tvister,
+- bedrägeriskydd,
+- rating,
+- marknadsplatsavtal.
 
 ---
 
@@ -1637,52 +1637,52 @@ Branschpaket ska vara konfiguration och mallar, inte separata kodbaser.
 
 ## Last-mile och bud
 
-* snabb broadcast,
-* kort acceptanstid,
-* täta GPS-uppdateringar,
-* mottagaraviseringar.
+- snabb broadcast,
+- kort acceptanstid,
+- täta GPS-uppdateringar,
+- mottagaraviseringar.
 
 ## Åkeri och gods
 
-* pall,
-* vikt,
-* volym,
-* släp,
-* CMR/eCMR,
-* transportörsavtal.
+- pall,
+- vikt,
+- volym,
+- släp,
+- CMR/eCMR,
+- transportörsavtal.
 
 ## Byggtransport
 
-* kranbil,
-* specialfordon,
-* arbetsplatsvillkor,
-* väntetid,
-* fotodokumentation.
+- kranbil,
+- specialfordon,
+- arbetsplatsvillkor,
+- väntetid,
+- fotodokumentation.
 
 ## 3PL
 
-* WMS-trigger,
-* lastningsfönster,
-* transportörsval,
-* tracking tillbaka till ERP/WMS.
+- WMS-trigger,
+- lastningsfönster,
+- transportörsval,
+- tracking tillbaka till ERP/WMS.
 
 ## Kommunala uppdrag
 
-* ramavtal,
-* geografiska områden,
-* SLA,
-* beredskap,
-* entreprenörsregister,
-* revisionsspår.
+- ramavtal,
+- geografiska områden,
+- SLA,
+- beredskap,
+- entreprenörsregister,
+- revisionsspår.
 
 Varje paket kan innehålla:
 
-* workflowmallar,
-* formulärmallar,
-* dokumentmallar,
-* KPI-mallar,
-* integrationsmallar,
-* matchningsregler.
+- workflowmallar,
+- formulärmallar,
+- dokumentmallar,
+- KPI-mallar,
+- integrationsmallar,
+- matchningsregler.
 
 ---
 
@@ -1701,16 +1701,16 @@ Realtime
 
 Systemet ska hantera:
 
-* flera enheter per användare,
-* ogiltiga tokens,
-* utloggning,
-* språk,
-* tidszon,
-* kommunikationspreferenser,
-* tyst läge,
-* kritiska notiser,
-* notifieringshistorik,
-* reservkanaler.
+- flera enheter per användare,
+- ogiltiga tokens,
+- utloggning,
+- språk,
+- tidszon,
+- kommunikationspreferenser,
+- tyst läge,
+- kritiska notiser,
+- notifieringshistorik,
+- reservkanaler.
 
 ---
 
@@ -1718,41 +1718,41 @@ Systemet ska hantera:
 
 Nya kunder ska kunna importera:
 
-* förare,
-* fordon,
-* kunder,
-* adresser,
-* prisavtal,
-* transporter,
-* certifikat.
+- förare,
+- fordon,
+- kunder,
+- adresser,
+- prisavtal,
+- transporter,
+- certifikat.
 
 Importen ska ha:
 
-* förhandsgranskning,
-* validering,
-* felrapport,
-* dubblettkontroll,
-* idempotens,
-* rollback.
+- förhandsgranskning,
+- validering,
+- felrapport,
+- dubblettkontroll,
+- idempotens,
+- rollback.
 
 Kunden ska kunna exportera:
 
-* transporter,
-* GPS-data,
-* dokument,
-* leveransbevis,
-* användare,
-* fordon,
-* priser,
-* auditloggar.
+- transporter,
+- GPS-data,
+- dokument,
+- leveransbevis,
+- användare,
+- fordon,
+- priser,
+- auditloggar.
 
 Systemet ska ha processer för:
 
-* uppsägning,
-* dataöverlämning,
-* retention,
-* anonymisering,
-* radering.
+- uppsägning,
+- dataöverlämning,
+- retention,
+- anonymisering,
+- radering.
 
 ---
 
@@ -1760,23 +1760,23 @@ Systemet ska ha processer för:
 
 Utöver RLS och RBAC ska systemet ha:
 
-* MFA,
-* SSO för enterprise,
-* API-scopes,
-* rate limiting,
-* bot- och abuse-skydd,
-* API-nyckelrotation,
-* hemlighetsrotation,
-* sessionshantering,
-* enhetsregistrering,
-* filskanning,
-* säkerhetsheaders,
-* dependency scanning,
-* penetrationstest,
-* audit av Edge Functions,
-* skydd mot IDOR,
-* skydd mot cross-tenant-läckage,
-* tidsbegränsad supportåtkomst.
+- MFA,
+- SSO för enterprise,
+- API-scopes,
+- rate limiting,
+- bot- och abuse-skydd,
+- API-nyckelrotation,
+- hemlighetsrotation,
+- sessionshantering,
+- enhetsregistrering,
+- filskanning,
+- säkerhetsheaders,
+- dependency scanning,
+- penetrationstest,
+- audit av Edge Functions,
+- skydd mot IDOR,
+- skydd mot cross-tenant-läckage,
+- tidsbegränsad supportåtkomst.
 
 ---
 
@@ -1786,13 +1786,13 @@ Första versionen kan använda ett EU-baserat Supabase-projekt.
 
 När data residency krävs ska arkitekturen stödja:
 
-* EU-projekt,
-* Nordamerika-projekt,
-* APAC-projekt,
-* globalt control plane,
-* tenant routing till rätt region,
-* regionala Edge Functions,
-* regionala integrationsworkers.
+- EU-projekt,
+- Nordamerika-projekt,
+- APAC-projekt,
+- globalt control plane,
+- tenant routing till rätt region,
+- regionala Edge Functions,
+- regionala integrationsworkers.
 
 Supabase Read Replicas kan användas för läslast, men inte som multi-master.
 
@@ -1800,10 +1800,10 @@ Alla tekniska tidsstämplar ska lagras i UTC.
 
 Dessutom ska följande sparas där det behövs:
 
-* lokal tidszon,
-* hämtningsplatsens tidszon,
-* leveransplatsens tidszon,
-* depåns tidszon.
+- lokal tidszon,
+- hämtningsplatsens tidszon,
+- leveransplatsens tidszon,
+- depåns tidszon.
 
 Pengar ska lagras i minor units tillsammans med valutakod.
 
@@ -1815,16 +1815,16 @@ Adresser ska stödja internationella format.
 
 Systemet ska ha:
 
-* strukturerade loggar,
-* metrics,
-* tracing,
-* error tracking,
-* köövervakning,
-* webhookövervakning,
-* integrationsstatus,
-* databasövervakning,
-* säkerhetslarm,
-* statusportal.
+- strukturerade loggar,
+- metrics,
+- tracing,
+- error tracking,
+- köövervakning,
+- webhookövervakning,
+- integrationsstatus,
+- databasövervakning,
+- säkerhetslarm,
+- statusportal.
 
 Varje request och transportflöde ska kunna följas med:
 
@@ -1837,15 +1837,15 @@ transport_order_id
 
 Backup och återställning ska omfatta:
 
-* Supabase PITR,
-* databasbackup,
-* separat Storage-backup,
-* återställningstest,
-* korrupt migration,
-* felaktig massuppdatering,
-* regionfel,
-* förlorade kömeddelanden,
-* misslyckad integration.
+- Supabase PITR,
+- databasbackup,
+- separat Storage-backup,
+- återställningstest,
+- korrupt migration,
+- felaktig massuppdatering,
+- regionfel,
+- förlorade kömeddelanden,
+- misslyckad integration.
 
 Backup räknas inte som fungerande förrän återställning testats.
 
@@ -1868,15 +1868,15 @@ RTO: högst 2 timmar
 
 Krav ska även sättas för:
 
-* samtidiga användare,
-* samtidiga acceptansförsök,
-* transporter per dygn,
-* GPS-punkter per sekund,
-* webhookvolym,
-* filstorlek,
-* köfördröjning,
-* ruttberäkning,
-* rapportgenerering.
+- samtidiga användare,
+- samtidiga acceptansförsök,
+- transporter per dygn,
+- GPS-punkter per sekund,
+- webhookvolym,
+- filstorlek,
+- köfördröjning,
+- ruttberäkning,
+- rapportgenerering.
 
 ---
 
@@ -1884,14 +1884,14 @@ Krav ska även sättas för:
 
 Webb och mobil ska stödja:
 
-* tangentbordsnavigering,
-* skärmläsare,
-* textskalning,
-* tillräcklig kontrast,
-* tydliga felmeddelanden,
-* stora tryckytor,
-* färgblindhet,
-* statusar som inte endast kommuniceras med färg.
+- tangentbordsnavigering,
+- skärmläsare,
+- textskalning,
+- tillräcklig kontrast,
+- tydliga felmeddelanden,
+- stora tryckytor,
+- färgblindhet,
+- statusar som inte endast kommuniceras med färg.
 
 ---
 
@@ -1899,37 +1899,37 @@ Webb och mobil ska stödja:
 
 Plattformen ska kunna debitera utifrån:
 
-* antal förare,
-* antal fordon,
-* antal transporter,
-* API-volym,
-* antal depåer,
-* aktiverade moduler,
-* integrationsnivå,
-* dataregion,
-* supportnivå.
+- antal förare,
+- antal fordon,
+- antal transporter,
+- API-volym,
+- antal depåer,
+- aktiverade moduler,
+- integrationsnivå,
+- dataregion,
+- supportnivå.
 
 Systemet ska stödja:
 
-* trial,
-* abonnemang,
-* uppgradering,
-* nedgradering,
-* övertrassering,
-* tilläggsmoduler,
-* uppsägning,
-* tenantblockering utan dataförlust.
+- trial,
+- abonnemang,
+- uppgradering,
+- nedgradering,
+- övertrassering,
+- tilläggsmoduler,
+- uppsägning,
+- tenantblockering utan dataförlust.
 
 Intäktsmodellen kan bestå av:
 
-* grundabonnemang,
-* transaktionsavgift,
-* integrationsavgift,
-* white-label-avgift,
-* enterpriselicens,
-* premium-SLA,
-* avancerad ruttoptimering,
-* pris- och avräkningsmodul.
+- grundabonnemang,
+- transaktionsavgift,
+- integrationsavgift,
+- white-label-avgift,
+- enterpriselicens,
+- premium-SLA,
+- avancerad ruttoptimering,
+- pris- och avräkningsmodul.
 
 ---
 
@@ -1937,21 +1937,21 @@ Intäktsmodellen kan bestå av:
 
 Systemet ska mäta:
 
-* tid från order till tilldelning,
-* acceptanstid,
-* acceptansgrad,
-* första erbjudandets acceptansgrad,
-* punktlig hämtning,
-* punktlig leverans,
-* antal manuella ingripanden,
-* tomkörning,
-* fordonsutnyttjande,
-* väntetid,
-* leveransbevisgrad,
-* tid till fakturaunderlag,
-* kostnad per transport,
-* marginal per transport,
-* SLA per transportör.
+- tid från order till tilldelning,
+- acceptanstid,
+- acceptansgrad,
+- första erbjudandets acceptansgrad,
+- punktlig hämtning,
+- punktlig leverans,
+- antal manuella ingripanden,
+- tomkörning,
+- fordonsutnyttjande,
+- väntetid,
+- leveransbevisgrad,
+- tid till fakturaunderlag,
+- kostnad per transport,
+- marginal per transport,
+- SLA per transportör.
 
 Viktigaste övergripande mätvärdet:
 
@@ -1975,12 +1975,12 @@ Vid 200 transporter per dag motsvarar det ungefär:
 
 Vinsten kan användas till:
 
-* större transportvolym,
-* lägre övertid,
-* snabbare kundservice,
-* bättre planering,
-* färre fel,
-* mer aktiv avvikelsehantering.
+- större transportvolym,
+- lägre övertid,
+- snabbare kundservice,
+- bättre planering,
+- färre fel,
+- mer aktiv avvikelsehantering.
 
 Den exakta nyttan ska verifieras i pilot.
 
@@ -1990,25 +1990,25 @@ Den exakta nyttan ska verifieras i pilot.
 
 Första piloten bör omfatta:
 
-* en transportkund,
-* 10–30 förare,
-* 1–3 transporttyper,
-* en region,
-* ett orderflöde,
-* ett dispatchflöde,
-* ett statusflöde,
-* leveransbevis,
-* återrapportering.
+- en transportkund,
+- 10–30 förare,
+- 1–3 transporttyper,
+- en region,
+- ett orderflöde,
+- ett dispatchflöde,
+- ett statusflöde,
+- leveransbevis,
+- återrapportering.
 
 Mät före och efter:
 
-* tid per order,
-* antal telefonsamtal,
-* tid till tilldelning,
-* förseningar,
-* saknade leveransbevis,
-* faktureringsfördröjning,
-* tomkörning.
+- tid per order,
+- antal telefonsamtal,
+- tid till tilldelning,
+- förseningar,
+- saknade leveransbevis,
+- faktureringsfördröjning,
+- tomkörning.
 
 Exempel på pilotmål:
 
@@ -2027,28 +2027,28 @@ Exempel på pilotmål:
 
 Minst följande ska testas automatiskt:
 
-* två förare accepterar samtidigt,
-* hundra förare accepterar samtidigt,
-* samma order skickas flera gånger,
-* tenant A försöker läsa tenant B,
-* webhook skickas flera gånger,
-* webhookmottagaren är nere,
-* queue consumer kraschar,
-* Edge Function kraschar,
-* mobilappen är offline,
-* GPS slutar fungera,
-* push kommer för sent,
-* förare byter telefon,
-* transport avbryts under offlinearbete,
-* workflow uppdateras medan transport är aktiv,
-* språk ändras,
-* tidszon och sommartid ändras,
-* flera valutor används,
-* dokument är för stora,
-* skadliga filer laddas upp,
-* backup återställs,
-* RLS testas för varje roll,
-* idempotency key återanvänds med ändrad payload.
+- två förare accepterar samtidigt,
+- hundra förare accepterar samtidigt,
+- samma order skickas flera gånger,
+- tenant A försöker läsa tenant B,
+- webhook skickas flera gånger,
+- webhookmottagaren är nere,
+- queue consumer kraschar,
+- Edge Function kraschar,
+- mobilappen är offline,
+- GPS slutar fungera,
+- push kommer för sent,
+- förare byter telefon,
+- transport avbryts under offlinearbete,
+- workflow uppdateras medan transport är aktiv,
+- språk ändras,
+- tidszon och sommartid ändras,
+- flera valutor används,
+- dokument är för stora,
+- skadliga filer laddas upp,
+- backup återställs,
+- RLS testas för varje roll,
+- idempotency key återanvänds med ändrad payload.
 
 ---
 
@@ -2056,17 +2056,17 @@ Minst följande ska testas automatiskt:
 
 Mobilappen ska ha:
 
-* Apple App Store-flöde,
-* Google Play-flöde,
-* testmiljö,
-* beta,
-* staged rollout,
-* crash reporting,
-* deep links,
-* versionskontroll,
-* minsta tillåtna version,
-* tvingad uppdatering vid säkerhetsfel,
-* stöd för enheter utan Google Play Services där det krävs.
+- Apple App Store-flöde,
+- Google Play-flöde,
+- testmiljö,
+- beta,
+- staged rollout,
+- crash reporting,
+- deep links,
+- versionskontroll,
+- minsta tillåtna version,
+- tvingad uppdatering vid säkerhetsfel,
+- stöd för enheter utan Google Play Services där det krävs.
 
 ---
 
@@ -2074,14 +2074,14 @@ Mobilappen ska ha:
 
 Första versionen ska inte försöka bli:
 
-* fullständigt ERP,
-* komplett ekonomisystem,
-* komplett WMS,
-* komplett tullplattform,
-* global öppen transportbörs,
-* fordonsunderhållssystem,
-* löneplattform,
-* helt autonom AI-planerare.
+- fullständigt ERP,
+- komplett ekonomisystem,
+- komplett WMS,
+- komplett tullplattform,
+- global öppen transportbörs,
+- fordonsunderhållssystem,
+- löneplattform,
+- helt autonom AI-planerare.
 
 Kärnan ska först vara:
 
@@ -2104,90 +2104,90 @@ Orderintegration
 
 ## Fas 1: Teknisk grund
 
-* Supabase-projekt,
-* lokalt, staging och produktion,
-* migrationsstruktur,
-* Auth,
-* tenants,
-* RLS,
-* RBAC,
-* audit,
-* språk och region,
-* grundläggande observability.
+- Supabase-projekt,
+- lokalt, staging och produktion,
+- migrationsstruktur,
+- Auth,
+- tenants,
+- RLS,
+- RBAC,
+- audit,
+- språk och region,
+- grundläggande observability.
 
 ## Fas 2: Transportkärna
 
-* kunder,
-* förare,
-* fordon,
-* transportörer,
-* transportorder,
-* stopp,
-* krav,
-* statusmaskin,
-* dokument.
+- kunder,
+- förare,
+- fordon,
+- transportörer,
+- transportorder,
+- stopp,
+- krav,
+- statusmaskin,
+- dokument.
 
 ## Fas 3: Workflow och dispatch
 
-* workflowmotor,
-* kvalificering,
-* ranking,
-* dispatch,
-* erbjudanden,
-* första giltiga acceptans,
-* eskalering,
-* återdispatch.
+- workflowmotor,
+- kvalificering,
+- ranking,
+- dispatch,
+- erbjudanden,
+- första giltiga acceptans,
+- eskalering,
+- återdispatch.
 
 ## Fas 4: Webb och mobil
 
-* kontrollcenter,
-* företagsadmin,
-* förarapp,
-* push,
-* GPS,
-* offline,
-* dokument,
-* signatur,
-* leveransbevis.
+- kontrollcenter,
+- företagsadmin,
+- förarapp,
+- push,
+- GPS,
+- offline,
+- dokument,
+- signatur,
+- leveransbevis.
 
 ## Fas 5: API och integration
 
-* API gateway,
-* OpenAPI,
-* idempotens,
-* webhooks,
-* transactional outbox,
-* queues,
-* import och export,
-* standardadaptrar.
+- API gateway,
+- OpenAPI,
+- idempotens,
+- webhooks,
+- transactional outbox,
+- queues,
+- import och export,
+- standardadaptrar.
 
 ## Fas 6: Kommersiella portaler
 
-* kundportal,
-* åkeriportal,
-* white-label,
-* abonnemang,
-* användningsmätning.
+- kundportal,
+- åkeriportal,
+- white-label,
+- abonnemang,
+- användningsmätning.
 
 ## Fas 7: Ekonomi
 
-* prisavtal,
-* kunddebitering,
-* transportörsavräkning,
-* fakturaunderlag,
-* tvister,
-* korrigeringar.
+- prisavtal,
+- kunddebitering,
+- transportörsavräkning,
+- fakturaunderlag,
+- tvister,
+- korrigeringar.
 
 ## Fas 8: Optimering och expansion
 
-* avancerad ruttoptimering,
-* prediktiv ETA,
-* AI-rekommendationer,
-* fler språk,
-* fler regioner,
-* branschpaket,
-* eCMR/eFTI,
-* transportörsmarknadsplats.
+- avancerad ruttoptimering,
+- prediktiv ETA,
+- AI-rekommendationer,
+- fler språk,
+- fler regioner,
+- branschpaket,
+- eCMR/eFTI,
+- transportörsmarknadsplats.
 
 ---
 
@@ -2219,21 +2219,21 @@ Systemet är inte klart endast för att webbappen byggs eller att builden är gr
 
 Första produktionsversionen är klar när:
 
-* tenantisolering är verifierad,
-* RLS-tester är gröna,
-* två samtidiga acceptanser aldrig skapar dubbla vinnare,
-* mobilappen fungerar online och offline,
-* push och reservkanaler fungerar,
-* GPS och geofencing fungerar,
-* transport kan genomföras från order till POD,
-* API är dokumenterat och versionshanterat,
-* webhooks har retry och replay,
-* integrationer är idempotenta,
-* auditlogg är komplett,
-* backup har återställningstestats,
-* svenska och engelska fungerar genom hela systemet,
-* alla kritiska flöden är belastningstestade,
-* pilotens acceptanskriterier är uppnådda.
+- tenantisolering är verifierad,
+- RLS-tester är gröna,
+- två samtidiga acceptanser aldrig skapar dubbla vinnare,
+- mobilappen fungerar online och offline,
+- push och reservkanaler fungerar,
+- GPS och geofencing fungerar,
+- transport kan genomföras från order till POD,
+- API är dokumenterat och versionshanterat,
+- webhooks har retry och replay,
+- integrationer är idempotenta,
+- auditlogg är komplett,
+- backup har återställningstestats,
+- svenska och engelska fungerar genom hela systemet,
+- alla kritiska flöden är belastningstestade,
+- pilotens acceptanskriterier är uppnådda.
 
 ---
 

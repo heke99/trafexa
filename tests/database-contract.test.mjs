@@ -5,7 +5,9 @@ import { join } from "node:path";
 
 const migrationsDirectory = new URL("../supabase/migrations/", import.meta.url);
 const migrations = readdirSync(migrationsDirectory).sort();
-const sql = migrations.map((file) => readFileSync(join(migrationsDirectory.pathname, file), "utf8")).join("\n");
+const sql = migrations
+  .map((file) => readFileSync(join(migrationsDirectory.pathname, file), "utf8"))
+  .join("\n");
 
 test("migration order is deterministic and timestamped", () => {
   assert.ok(migrations.length >= 9);
@@ -41,11 +43,16 @@ test("money and version locking exist", () => {
   assert.match(sql, /dispatch_policy_version_id/i);
 });
 
-
 test("offline assignment events are RPC-only and state-machine validated", () => {
-  assert.match(sql, /create or replace function dispatch\.submit_assignment_event/i);
+  assert.match(
+    sql,
+    /create or replace function dispatch\.submit_assignment_event/i,
+  );
   assert.match(sql, /sequence_out_of_order/i);
   assert.match(sql, /proof_of_delivery_required/i);
   assert.match(sql, /invalid_status_transition/i);
-  assert.match(sql, /revoke insert on tracking\.tracking_events from authenticated/i);
+  assert.match(
+    sql,
+    /revoke insert on tracking\.tracking_events from authenticated/i,
+  );
 });

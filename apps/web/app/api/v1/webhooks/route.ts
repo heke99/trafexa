@@ -1,11 +1,19 @@
-import { errorResponse, json } from "../../../../lib/http";
-import { getRequestContext } from "../../../../lib/request-context";
-import { createUserClient } from "../../../../lib/supabase";
-
-export async function GET() {
-  const context = await getRequestContext();
-  const client = createUserClient(context.authorization);
-  const { data, error } = await client.schema("integration").from("webhook_subscriptions_public").select("id,url,event_types,is_active,created_at").order("created_at", { ascending: false });
-  if (error) return errorResponse("webhook_list_failed", "Could not list webhook subscriptions.", context.requestId, 400, { database: error.code });
-  return json({ data }, context.requestId);
+import { json } from "@web/lib/http";
+import { getRequestContext } from "@web/lib/request-context";
+export function GET(request: Request) {
+  const c = getRequestContext(request);
+  return json(
+    {
+      error: {
+        code: "endpoint_moved",
+        message: "Use /api/v1/webhook-subscriptions.",
+        request_id: c.requestId,
+      },
+    },
+    c.requestId,
+    { status: 410 },
+  );
+}
+export function POST(request: Request) {
+  return GET(request);
 }

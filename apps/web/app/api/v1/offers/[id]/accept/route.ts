@@ -1,21 +1,32 @@
 import { acceptOfferSchema } from "@trafexa/api";
-import { errorResponse, json } from "../../../../../../lib/http";
-import { getRequestContext } from "../../../../../../lib/request-context";
-import { createUserClient } from "../../../../../../lib/supabase";
-
-export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
-  const context = await getRequestContext();
-  const { id } = await params;
-  const body: unknown = await request.json().catch(() => null);
-  const parsed = acceptOfferSchema.safeParse(body);
-  if (!parsed.success) return errorResponse("validation_failed", "The request payload is invalid.", context.requestId, 422, { issues: parsed.error.issues });
-
-  const client = createUserClient(context.authorization);
-  const { data, error } = await client.schema("dispatch").rpc("accept_offer", {
-    p_offer_id: id,
-    p_expected_version: parsed.data.expectedVersion,
-    p_device_request_id: parsed.data.deviceRequestId
-  });
-  if (error) return errorResponse("offer_accept_failed", "The offer could not be accepted.", context.requestId, 409, { database: error.message });
-  return json(data, context.requestId);
+import { apiRpc } from "@web/lib/api-rpc";
+import { withPrincipal, rpcError, rpcJson } from "@web/lib/route-execution";
+import { parseJson } from "@web/lib/route-helpers";
+export async function POST(
+  request: Request,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  return withPrincipal(
+    request,
+    async (principal, context) => {
+      const { id } = await params;
+      const body = await parseJson(request, acceptOfferSchema, context);
+      if (body instanceof Response) return body;
+      const { data, error } = await apiRpc(
+        principal.client,
+        "accept_offer_command",
+        {
+          p_organization_id: principal.organizationId,
+          p_offer_id: id,
+          p_expected_version: body.expectedVersion,
+          p_device_request_id: body.deviceRequestId,
+          p_actor_user_id: principal.actorUserId,
+        },
+      );
+      return error
+        ? rpcError(error, context, "offer_accept_failed")
+        : rpcJson(data, context);
+    },
+    true,
+  );
 }

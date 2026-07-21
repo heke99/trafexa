@@ -1,19 +1,25 @@
-import { decryptSecret } from "../_shared/crypto.ts";
 import { signWebhook } from "../_shared/signature.ts";
+import { validatePublicHttpsTarget } from "../_shared/network.ts";
 import { serviceClient } from "../_shared/supabase.ts";
+import {
+  requireWorkerAuthorization,
+  responseExcerpt,
+  safeErrorCode,
+} from "../_shared/worker.ts";
 
 Deno.serve(async (request) => {
-  const workerToken = Deno.env.get("TRAFEXA_WORKER_TOKEN");
-  if (!workerToken || request.headers.get("authorization") !== `Bearer ${workerToken}`) {
-    return new Response("Unauthorized", { status: 401 });
-  }
-  const encryptionKey = Deno.env.get("TRAFEXA_WEBHOOK_ENCRYPTION_KEY_BASE64");
-  if (!encryptionKey) return new Response("Missing encryption key", { status: 500 });
-
+  const unauthorized = requireWorkerAuthorization(request);
+  if (unauthorized) return unauthorized;
   const client = serviceClient();
-  await client.schema("integration").rpc("materialize_webhook_deliveries", { p_limit: 250 });
-  const { data: deliveries, error } = await client.schema("integration").rpc("claim_webhook_deliveries", { p_worker_id: crypto.randomUUID(), p_limit: 25 });
-  if (error) return Response.json({ error: error.message }, { status: 500 });
+  const workerId = `webhook-${crypto.randomUUID()}`;
+  await client
+    .schema("integration")
+    .rpc("materialize_webhook_deliveries", { p_limit: 250 });
+  const { data: deliveries, error } = await client
+    .schema("api")
+    .rpc("claim_webhook_tasks", { p_worker_id: workerId, p_limit: 25 });
+  if (error)
+    return Response.json({ error: { code: "claim_failed" } }, { status: 500 });
 
   let delivered = 0;
   let failed = 0;
@@ -22,51 +28,94 @@ Deno.serve(async (request) => {
       id: delivery.event_id,
       type: delivery.event_type,
       version: String(delivery.event_version),
-      created_at: delivery.created_at,
+      created_at: delivery.occurred_at,
       organization_id: delivery.organization_id,
-      resource_id: delivery.resource_id,
+      resource_id: delivery.aggregate_id,
       request_id: delivery.request_id,
-      data: delivery.payload
+      data: delivery.payload,
     });
     const timestamp = String(Math.floor(Date.now() / 1000));
+    let responseStatus: number | null = null;
+    let headers: Record<string, string> = {};
+    let excerpt = "";
+    let success = false;
+    let errorCode: string | null;
     try {
-      const secret = await decryptSecret(delivery.secret_ciphertext, encryptionKey);
-      const signature = await signWebhook(secret, timestamp, eventBody);
+      if (!delivery.decrypted_secret) throw new Error("vault_secret_missing");
+      const target = await validatePublicHttpsTarget(delivery.url);
+      const signature = await signWebhook(
+        delivery.decrypted_secret,
+        timestamp,
+        eventBody,
+      );
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), delivery.timeout_ms);
-      const response = await fetch(delivery.target_url, {
-        method: "POST",
-        body: eventBody,
-        signal: controller.signal,
-        headers: {
-          "content-type": "application/json",
-          "x-webhook-id": delivery.event_id,
-          "x-webhook-timestamp": timestamp,
-          "x-webhook-signature": signature,
-          "x-webhook-version": String(delivery.event_version),
-          "x-request-id": delivery.request_id ?? delivery.event_id
-        }
-      });
-      clearTimeout(timeout);
-      const excerpt = (await response.text()).slice(0, 2000);
-      const success = response.status >= 200 && response.status < 300;
-      await client.schema("integration").rpc("complete_webhook_delivery", {
+      const timeout = setTimeout(
+        () => controller.abort(),
+        Math.min(Number(delivery.timeout_ms ?? 10000), 30000),
+      );
+      try {
+        const response = await fetch(target, {
+          method: "POST",
+          redirect: "error",
+          body: eventBody,
+          signal: controller.signal,
+          headers: {
+            "content-type": "application/json",
+            "user-agent": "Trafexa-Webhook/1.0",
+            "x-webhook-id": delivery.event_id,
+            "x-webhook-timestamp": timestamp,
+            "x-webhook-signature": signature,
+            "x-webhook-version": String(delivery.event_version),
+            "x-request-id": delivery.request_id ?? delivery.event_id,
+          },
+        });
+        responseStatus = response.status;
+        headers = Object.fromEntries(
+          [...response.headers.entries()].filter(([key]) =>
+            ["content-type", "retry-after", "x-request-id"].includes(
+              key.toLowerCase(),
+            ),
+          ),
+        );
+        excerpt = await responseExcerpt(response);
+        success = response.status >= 200 && response.status < 300;
+        errorCode = success ? null : "http_error";
+      } finally {
+        clearTimeout(timeout);
+      }
+    } catch (caught) {
+      errorCode =
+        caught instanceof Error &&
+        [
+          "invalid_webhook_target",
+          "forbidden_webhook_port",
+          "private_webhook_target",
+          "webhook_dns_resolution_failed",
+          "vault_secret_missing",
+        ].includes(caught.message)
+          ? caught.message
+          : safeErrorCode(caught);
+    }
+
+    const { error: completeError } = await client
+      .schema("api")
+      .rpc("complete_webhook_task", {
+        p_queue_message_id: delivery.queue_message_id,
         p_delivery_id: delivery.delivery_id,
         p_success: success,
-        p_response_status: response.status,
-        p_response_headers: Object.fromEntries(response.headers.entries()),
+        p_response_status: responseStatus,
+        p_response_headers: headers,
         p_response_body_excerpt: excerpt,
-        p_error_code: success ? null : "http_error"
+        p_error_code: errorCode,
       });
-      success ? delivered++ : failed++;
-    } catch (caught) {
-      await client.schema("integration").rpc("complete_webhook_delivery", {
-        p_delivery_id: delivery.delivery_id,
-        p_success: false,
-        p_error_code: caught instanceof Error ? caught.name : "network_error"
-      });
-      failed++;
-    }
+    if (completeError) failed++;
+    else if (success) delivered++;
+    else failed++;
   }
-  return Response.json({ claimed: deliveries?.length ?? 0, delivered, failed });
+  return Response.json({
+    claimed: deliveries?.length ?? 0,
+    delivered,
+    failed,
+    worker_id: workerId,
+  });
 });

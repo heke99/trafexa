@@ -1,42 +1,56 @@
 # Trafexa – implementationsstatus
 
-## Produktionsgrund som ingår
+## Levererad produktionshärdning
 
-Den här leveransen etablerar en körbar monorepo-grund och implementerar de riskmässigt viktigaste delarna:
+Den här leveransen ersätter prototypens osäkra genvägar med en gemensam, serverstyrd produktionsgrund:
 
-- gemensam kodbas för webb, mobil, domän och API;
-- Supabase-scheman för tenant, fleet, transport, dispatch, tracking, dokument, ekonomi, integration, konfiguration och audit;
-- RLS/RBAC med databasdrivna behörigheter;
-- versionshanterad transport-state machine;
+- separerade plattforms- och tenantroller med skydd mot rolleskalering;
+- kompositnycklar och tenantbundna databasrelationer;
+- begränsade `SECURITY DEFINER`-funktioner och återkallad direkt-DML mot kritiska tabeller;
+- PostgREST-exponering begränsad till `public` och `api`;
+- principalbaserad autentisering för användare och API-nycklar, scopes och rate limits;
 - versionslåsta workflows, dispatchpolicyer och prisavtal;
-- deterministisk matchningsmotor med hårda krav före ranking;
-- erbjudanden, kandidater, dispatchkörningar och exakt en aktiv tilldelning per transport;
-- transaktionssäker `dispatch.accept_offer` med lås, idempotens och stabila felkoder;
-- offlineprotokoll, lokal händelsekö och transaktionell status-RPC i mobilappen;
-- transactional outbox, webhookmaterialisering, HMAC-signering, retry och dead-letter;
-- privata Storage-buckets och dokumentversioner;
-- kunddebitering och transportörsersättning som separata ekonomiska flöden;
-- inloggning, tenant-onboarding, kontrollcenter och modulsidor för den operativa webbportalen;
-- implementationsspecifikationer, VS Code tasks, GitHub CI och 16 automatiska kontraktstester.
+- deterministisk kvalificering, ranking, dispatchvågor, eskalering och redispatch;
+- transaktionssäker acceptans med full återkvalificering och exakt en aktiv vinnare;
+- riktig webbdata och versionerade API-rutter i stället för demodata och direkt tabellåtkomst;
+- mobil inloggning, workspace, biometri, enhetsregistrering, push, GPS, POD och retrybar offlinekö;
+- PGMQ, pg_cron, worker leases, worker heartbeats och readiness;
+- Vault-baserade webhookhemligheter, HMAC, SSRF-skydd, retry, DLQ och replay;
+- karantän, checksumma, MIME-/storleksvalidering och virusskanningsflöde för dokument;
+- serverberäknade fakturaunderlag och transportörsavräkningar med godkännandesteg;
+- onboarding, import/export, ruttberäkning, realtime-auktorisering och integrationshälsa;
+- OpenAPI 3.1 genererad från faktiska routes samt automatisk route-paritetskontroll;
+- Cloud-testverktyg för tenantisolering, 100 samtidiga acceptanser och backup/restore-evidence.
 
-## Kräver miljö eller leverantörskonfiguration
+## Lokalt verifierat 2026-07-21
 
-Följande kan inte göras produktionsklart utan externa konton, nycklar, avtal eller faktisk driftmiljö:
+```text
+npm ci --offline                  GODKÄND från ren källkopia
+Prettier                         GODKÄND
+ESLint                           GODKÄND
+Node-kontraktstester             21/21 GODKÄNDA
+TypeScript                       GODKÄND i fyra workspaces
+PostgreSQL syntaxparse           17/17 SQL-filer GODKÄNDA
+OpenAPI                          51 paths / 59 operationer GODKÄNDA
+Route-paritet                    59/59 operationer GODKÄNDA
+Statiska säkerhetskontroller     GODKÄNDA
+Next.js production build        GODKÄND från ren installation
+Expo dependency check           GODKÄND mot lokal SDK 55-karta
+npm audit --omit=dev             0 high, 0 critical, 11 moderate
+```
 
-- Supabase-hosting, PITR och regional routing;
-- Apple/Google appdistribution och pushcertifikat;
-- SMS-, e-post- och pushleverantörer;
-- Google Maps/HERE/Mapbox-adapter och kommersiella villkor;
-- Fortnox, Visma, Business Central, SFTP och övriga kundspecifika adaptrar;
-- virusskanningsmotor för Storage-objekt;
-- SSO/MFA-policy hos vald identitetsleverantör;
-- observability-konton, statusportal, penetrationstest och återställningsövning;
-- kundspecifika workflow-, pris- och integrationsmappningar.
+Expo Doctor passerade 17 av 19 kontroller. De två återstående kontrollerna kräver internetåtkomst till Expos API och React Native Directory och kunde därför inte köras färdigt i den nätverksbegränsade byggmiljön.
 
-## Nästa leveransgräns
+## Obligatoriska externa releasegates
 
-Första piloten bör aktivera en tenant, en region, en dispatchpolicy, 10–30 förare, en kartadapter, push, POD och en återrapporteringsadapter. Pilotdata ska avgöra rankingvikter och SLA-trösklar; dessa ska inte gissas globalt.
+Koden är en produktionshärdad stagingkandidat, inte ett automatiskt produktions-GO. Följande kräver riktiga miljöer, credentials och dokumenterade bevis:
 
-## Verifieringsnotering
+- migration från tomt Supabase Cloud CI/Test-projekt;
+- pgTAP-, RLS- och cross-tenant-tester mot riktig Postgres;
+- 100 samtidiga acceptanser mot staging med exakt en vinnare;
+- webhook-, push-, SMS-, e-post-, malware- och kartprovider i staging;
+- EAS production builds och test på fysiska iOS-/Android-enheter;
+- verifierad PITR- och separat Storage-återställning;
+- lasttest, extern penetrationstestning och pilotgodkännande.
 
-Produktionsbuild, TypeScript och 16 kontraktstester är gröna. Samtliga tio SQL-migrationer har syntaxparsats. Den aktuella körmiljön saknar Docker/Postgres, så ett faktiskt `supabase db reset` återstår att köra lokalt innan databasen kopplas till staging.
+Dessa gates finns som scripts och runbooks i repot men kan inte sanningsenligt markeras gröna utan de externa miljöerna.

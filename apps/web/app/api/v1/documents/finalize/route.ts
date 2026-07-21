@@ -1,0 +1,26 @@
+import { finalizeDocumentSchema } from "@trafexa/api";
+import { apiRpc } from "@web/lib/api-rpc";
+import { withPrincipal, rpcError, rpcJson } from "@web/lib/route-execution";
+import { parseJson } from "@web/lib/route-helpers";
+export async function POST(request: Request) {
+  return withPrincipal(
+    request,
+    async (principal, context) => {
+      const body = await parseJson(request, finalizeDocumentSchema, context);
+      if (body instanceof Response) return body;
+      const { data, error } = await apiRpc(
+        principal.client,
+        "finalize_document_upload",
+        {
+          p_organization_id: principal.organizationId,
+          p_document_version_id: body.documentVersionId,
+          p_actor_user_id: principal.actorUserId,
+        },
+      );
+      return error
+        ? rpcError(error, context, "document_finalize_failed")
+        : rpcJson(data, context, 202);
+    },
+    true,
+  );
+}

@@ -1,41 +1,69 @@
 import { createHash } from "node:crypto";
-import { createTransportOrderSchema } from "@trafexa/api";
-import { errorResponse, json } from "../../../../lib/http";
-import { getRequestContext } from "../../../../lib/request-context";
-import { createUserClient } from "../../../../lib/supabase";
+import { createTransportOrderSchema, paginationSchema } from "@trafexa/api";
+import { apiRpc, principalArgs } from "@web/lib/api-rpc";
+import { withPrincipal, rpcError, rpcJson } from "@web/lib/route-execution";
+import { parseJson } from "@web/lib/route-helpers";
 
 export async function GET(request: Request) {
-  const context = await getRequestContext();
-  const client = createUserClient(context.authorization);
-  const url = new URL(request.url);
-  const limit = Math.min(Number(url.searchParams.get("limit") ?? 50), 100);
-  const { data, error } = await client.schema("app").from("transport_orders").select("*").order("created_at", { ascending: false }).limit(limit);
-  if (error) return errorResponse("transport_list_failed", "Could not list transport orders.", context.requestId, 400, { database: error.code });
-  return json({ data, meta: { limit } }, context.requestId);
+  return withPrincipal(request, async (principal, context) => {
+    const url = new URL(request.url);
+    const query = paginationSchema.safeParse(
+      Object.fromEntries(url.searchParams),
+    );
+    if (!query.success)
+      return rpcJson(
+        { error: { code: "validation_failed", request_id: context.requestId } },
+        context,
+        422,
+      );
+    const { data, error } = await apiRpc(
+      principal.client,
+      "list_transport_orders",
+      {
+        ...principalArgs(principal),
+        p_limit: query.data.limit,
+        p_offset: query.data.offset,
+        p_status: query.data.status ?? null,
+      },
+    );
+    return error
+      ? rpcError(error, context, "transport_list_failed")
+      : rpcJson(data, context);
+  });
 }
 
 export async function POST(request: Request) {
-  const context = await getRequestContext();
-  if (!context.organizationId) return errorResponse("organization_id_required", "X-Organization-Id is required.", context.requestId, 400);
-  if (!context.idempotencyKey) return errorResponse("idempotency_key_required", "Idempotency-Key is required.", context.requestId, 400);
-
-  const body: unknown = await request.json().catch(() => null);
-  const parsed = createTransportOrderSchema.safeParse(body);
-  if (!parsed.success) return errorResponse("validation_failed", "The request payload is invalid.", context.requestId, 422, { issues: parsed.error.issues });
-
-  const payloadHash = createHash("sha256").update(JSON.stringify(parsed.data)).digest("hex");
-  const client = createUserClient(context.authorization);
-  const { data, error } = await client.schema("app").rpc("create_transport_order", {
-    p_organization_id: context.organizationId,
-    p_payload: parsed.data,
-    p_idempotency_key: context.idempotencyKey,
-    p_payload_hash: payloadHash,
-    p_request_id: context.requestId,
-    p_correlation_id: context.correlationId
+  return withPrincipal(request, async (principal, context) => {
+    if (!context.idempotencyKey)
+      return rpcJson(
+        {
+          error: {
+            code: "idempotency_key_required",
+            request_id: context.requestId,
+          },
+        },
+        context,
+        400,
+      );
+    const body = await parseJson(request, createTransportOrderSchema, context);
+    if (body instanceof Response) return body;
+    const payloadHash = createHash("sha256")
+      .update(JSON.stringify(body))
+      .digest("hex");
+    const { data, error } = await apiRpc(
+      principal.client,
+      "create_transport_order_command",
+      {
+        ...principalArgs(principal),
+        p_payload: body,
+        p_idempotency_key: context.idempotencyKey,
+        p_payload_hash: payloadHash,
+        p_request_id: context.requestId,
+        p_correlation_id: context.correlationId,
+      },
+    );
+    return error
+      ? rpcError(error, context, "transport_create_failed")
+      : rpcJson(data, context, 201);
   });
-  if (error) {
-    const status = error.message.includes("idempotency_payload_mismatch") ? 409 : 400;
-    return errorResponse("transport_create_failed", "Could not create transport order.", context.requestId, status, { database: error.message });
-  }
-  return json(data, context.requestId, { status: 201 });
 }

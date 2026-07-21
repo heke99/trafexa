@@ -7,7 +7,7 @@ export const dispatchStrategies = [
   "carrier_accepts_then_assigns_driver",
   "lowest_valid_bid",
   "manual_selection",
-  "scheduled_route_assignment"
+  "scheduled_route_assignment",
 ] as const;
 
 export type DispatchStrategy = (typeof dispatchStrategies)[number];
@@ -36,5 +36,8 @@ export interface RankingWeights {
 
 export function validateWeights(weights: RankingWeights): boolean {
   const sum = Object.values(weights).reduce((total, value) => total + value, 0);
-  return Math.abs(sum - 1) < 0.000001 && Object.values(weights).every((value) => value >= 0);
+  return (
+    Math.abs(sum - 1) < 0.000001 &&
+    Object.values(weights).every((value) => value >= 0)
+  );
 }

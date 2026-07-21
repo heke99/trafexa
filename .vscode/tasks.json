@@ -17,9 +17,9 @@
       "problemMatcher": []
     },
     {
-      "label": "Trafexa: Supabase start",
+      "label": "Trafexa: Supabase Cloud push",
       "type": "npm",
-      "script": "supabase:start",
+      "script": "supabase:push",
       "problemMatcher": []
     },
     {

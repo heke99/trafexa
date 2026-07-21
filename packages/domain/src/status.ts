@@ -19,7 +19,7 @@ export const transportStatuses = [
   "failed",
   "delivery_failed",
   "returned",
-  "partially_completed"
+  "partially_completed",
 ] as const;
 
 export type TransportStatus = (typeof transportStatuses)[number];
@@ -30,10 +30,12 @@ const terminalStatuses = new Set<TransportStatus>([
   "failed",
   "delivery_failed",
   "returned",
-  "partially_completed"
+  "partially_completed",
 ]);
 
-export const allowedTransitions: Readonly<Record<TransportStatus, readonly TransportStatus[]>> = {
+export const allowedTransitions: Readonly<
+  Record<TransportStatus, readonly TransportStatus[]>
+> = {
   draft: ["confirmed", "cancelled"],
   confirmed: ["ready_for_dispatch", "cancelled"],
   ready_for_dispatch: ["dispatching", "cancelled"],
@@ -54,10 +56,13 @@ export const allowedTransitions: Readonly<Record<TransportStatus, readonly Trans
   failed: [],
   delivery_failed: ["returned", "partially_completed"],
   returned: ["completed"],
-  partially_completed: ["proof_of_delivery_submitted", "completed"]
+  partially_completed: ["proof_of_delivery_submitted", "completed"],
 };
 
-export function canTransition(from: TransportStatus, to: TransportStatus): boolean {
+export function canTransition(
+  from: TransportStatus,
+  to: TransportStatus,
+): boolean {
   return allowedTransitions[from].includes(to);
 }
 

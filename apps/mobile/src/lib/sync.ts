@@ -1,31 +1,78 @@
-import { supabase } from "./supabase";
-import { getPendingEvents, markEvent, pruneSyncedEvents } from "./offline-queue";
+import { apiRequest, TrafexaApiError } from "./api";
+import {
+  getSyncableEvents,
+  pruneSyncedEvents,
+  updateEvent,
+} from "./offline-queue";
 
-export async function syncOfflineEvents(): Promise<{ accepted: number; rejected: number }> {
-  const events = await getPendingEvents();
-  let accepted = 0;
-  let rejected = 0;
-
-  for (const event of events.sort((a, b) => a.sequence_number - b.sequence_number)) {
-    await markEvent(event.client_event_id, "syncing");
-    const { data, error } = await supabase.schema("dispatch").rpc("submit_assignment_event", {
-      p_assignment_id: event.assignment_id,
-      p_event_type: event.event_type,
-      p_client_event_id: event.client_event_id,
-      p_device_id: event.device_id,
-      p_sequence_number: event.sequence_number,
-      p_occurred_at_device: event.occurred_at_device,
-      p_payload_version: event.payload_version,
-      p_payload: event.payload
-    });
-    if (error || !data?.accepted) {
-      await markEvent(event.client_event_id, "rejected");
-      rejected += 1;
-    } else {
-      await markEvent(event.client_event_id, "accepted");
-      accepted += 1;
+export async function syncOfflineEvents(): Promise<{
+  accepted: number;
+  rejected: number;
+  retrying: number;
+}> {
+  const events = await getSyncableEvents();
+  let accepted = 0,
+    rejected = 0,
+    retrying = 0;
+  for (const event of events) {
+    await updateEvent(event.clientEventId, { syncStatus: "syncing" });
+    try {
+      const result = await apiRequest<{ accepted: boolean; reason?: string }>(
+        `/api/v1/assignments/${event.assignmentId}/status-events`,
+        {
+          method: "POST",
+          body: JSON.stringify({
+            clientEventId: event.clientEventId,
+            eventType: event.eventType,
+            toStatus: event.toStatus,
+            sequenceNumber: event.sequenceNumber,
+            occurredAtDevice: event.occurredAtDevice,
+            expectedTransportVersion: event.expectedTransportVersion,
+            payload: { ...event.payload, deviceId: event.deviceId },
+          }),
+        },
+      );
+      if (result.accepted) {
+        await updateEvent(event.clientEventId, {
+          syncStatus: "accepted",
+          receivedAtServer: new Date().toISOString(),
+          lastErrorCode: null,
+        });
+        accepted++;
+      } else {
+        await updateEvent(event.clientEventId, {
+          syncStatus: "business_rejected",
+          lastErrorCode: result.reason ?? "business_rejected",
+        });
+        rejected++;
+      }
+    } catch (error) {
+      const retryable =
+        !(error instanceof TrafexaApiError) ||
+        error.status === 429 ||
+        error.status >= 500;
+      const retryCount = event.retryCount + 1;
+      if (retryable && retryCount < 12) {
+        const delay = Math.min(3600, Math.pow(2, retryCount) * 5);
+        await updateEvent(event.clientEventId, {
+          syncStatus: "retrying",
+          retryCount,
+          nextRetryAt: new Date(Date.now() + delay * 1000).toISOString(),
+          lastErrorCode:
+            error instanceof TrafexaApiError ? error.code : "network_error",
+        });
+        retrying++;
+      } else {
+        await updateEvent(event.clientEventId, {
+          syncStatus: retryable ? "dead_letter" : "business_rejected",
+          retryCount,
+          lastErrorCode:
+            error instanceof TrafexaApiError ? error.code : "network_error",
+        });
+        rejected++;
+      }
     }
   }
   await pruneSyncedEvents();
-  return { accepted, rejected };
+  return { accepted, rejected, retrying };
 }

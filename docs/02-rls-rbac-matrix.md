@@ -1,17 +1,17 @@
 # RLS- och RBAC-matris
 
-| Roll | Transport | Dispatch | Fleet | Dokument | Ekonomi | Integration | Audit |
-|---|---|---|---|---|---|---|---|
-| tenant_owner | full | full | full | full | full | full | read |
-| tenant_admin | create/update/read | manage | full | full | – | full | – |
-| operations_manager | full operativ | full | read | full | – | read | – |
-| dispatcher | create/update/read | full | read | read | – | – | – |
-| route_planner | update/read | read | read | – | – | – | – |
-| driver | endast tilldelat | egna erbjudanden | egen profil | tilldelade dokument | – | – | – |
-| finance | read | – | – | read | full | – | – |
-| auditor | read | read | – | – | read | read | read |
-| read_only | read | read | read | read | – | – | – |
-| integration_service | create/update/read via API-scope | – | – | – | – | status | – |
+| Roll                | Transport                        | Dispatch         | Fleet       | Dokument            | Ekonomi | Integration | Audit |
+| ------------------- | -------------------------------- | ---------------- | ----------- | ------------------- | ------- | ----------- | ----- |
+| tenant_owner        | full                             | full             | full        | full                | full    | full        | read  |
+| tenant_admin        | create/update/read               | manage           | full        | full                | –       | full        | –     |
+| operations_manager  | full operativ                    | full             | read        | full                | –       | read        | –     |
+| dispatcher          | create/update/read               | full             | read        | read                | –       | –           | –     |
+| route_planner       | update/read                      | read             | read        | –                   | –       | –           | –     |
+| driver              | endast tilldelat                 | egna erbjudanden | egen profil | tilldelade dokument | –       | –           | –     |
+| finance             | read                             | –                | –           | read                | full    | –           | –     |
+| auditor             | read                             | read             | –           | –                   | read    | read        | read  |
+| read_only           | read                             | read             | read        | read                | –       | –           | –     |
+| integration_service | create/update/read via API-scope | –                | –           | –                   | –       | status      | –     |
 
 ## Hårda regler
 

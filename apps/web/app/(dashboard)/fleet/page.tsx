@@ -8,9 +8,21 @@ export default function Page() {
       description="Hantera kapacitet, arbetspass, certifikat, försäkring och geografisk tillgänglighet."
       primaryAction="Lägg till resurs"
       items={[
-        {"title": "Förare", "description": "Tillgänglighet, arbetstid och behörigheter.", "badge": "64 förare"},
-        {"title": "Fordon", "description": "Kapacitet, utrustning och miljöklass.", "badge": "48 fordon"},
-        {"title": "Certifikat", "description": "Versionshanterade intyg och utgångsbevakning.", "badge": "3 varningar"}
+        {
+          title: "Förare",
+          description: "Tillgänglighet, arbetstid och behörigheter.",
+          badge: "Livedata",
+        },
+        {
+          title: "Fordon",
+          description: "Kapacitet, utrustning och miljöklass.",
+          badge: "Livedata",
+        },
+        {
+          title: "Certifikat",
+          description: "Versionshanterade intyg och utgångsbevakning.",
+          badge: "Livedata",
+        },
       ]}
     />
   );

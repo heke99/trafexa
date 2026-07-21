@@ -11,7 +11,7 @@ import {
   Settings,
   Truck,
   UsersRound,
-  Workflow
+  Workflow,
 } from "lucide-react";
 
 const navigation = [
@@ -24,31 +24,59 @@ const navigation = [
   { label: "Dokument", href: "/documents", icon: FileText },
   { label: "Ekonomi", href: "/billing", icon: CircleDollarSign },
   { label: "Integrationer", href: "/integrations", icon: Network },
-  { label: "Inställningar", href: "/settings", icon: Settings }
+  { label: "Inställningar", href: "/settings", icon: Settings },
 ];
 
-export function AppShell({ children }: { children: React.ReactNode }) {
+export function AppShell({
+  children,
+  organization,
+}: {
+  children: React.ReactNode;
+  organization: {
+    display_name: string;
+    timezone: string;
+    currency_code: string;
+  };
+}) {
   return (
     <div className="shell">
       <aside className="sidebar">
-        <div className="brand"><span className="brand-mark"><Boxes size={18} /></span>Trafexa</div>
+        <div className="brand">
+          <span className="brand-mark">
+            <Boxes size={18} />
+          </span>
+          Trafexa
+        </div>
         <div className="nav-group">
           <div className="nav-label">Transportdrift</div>
           {navigation.slice(0, 6).map(({ label, href, icon: Icon }) => (
-            <Link className="nav-link" href={href} key={href}><Icon size={17} />{label}</Link>
+            <Link className="nav-link" href={href} key={href}>
+              <Icon size={17} />
+              {label}
+            </Link>
           ))}
         </div>
         <div className="nav-group">
           <div className="nav-label">Plattform</div>
           {navigation.slice(6).map(({ label, href, icon: Icon }) => (
-            <Link className="nav-link" href={href} key={href}><Icon size={17} />{label}</Link>
+            <Link className="nav-link" href={href} key={href}>
+              <Icon size={17} />
+              {label}
+            </Link>
           ))}
         </div>
       </aside>
       <main className="main">
         <header className="topbar">
-          <div><strong>Stockholm Drift</strong><div className="meta">Europe/Stockholm · SEK</div></div>
-          <div className="pill"><Activity size={13} /> Alla system fungerar</div>
+          <div>
+            <strong>{organization.display_name}</strong>
+            <div className="meta">
+              {organization.timezone} · {organization.currency_code}
+            </div>
+          </div>
+          <div className="pill">
+            <Activity size={13} /> Alla system fungerar
+          </div>
         </header>
         <div className="content">{children}</div>
       </main>

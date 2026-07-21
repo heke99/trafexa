@@ -2,29 +2,19 @@ project_id = "trafexa"
 
 [api]
 enabled = true
-port = 54321
-schemas = ["public", "app", "fleet", "dispatch", "tracking", "documents", "billing", "integration", "audit", "configuration"]
+schemas = ["public", "api"]
 extra_search_path = ["public", "extensions"]
 max_rows = 1000
 
 [db]
-port = 54322
 major_version = 15
-
-[studio]
-enabled = true
-port = 54323
-
-[inbucket]
-enabled = true
-port = 54324
 
 [auth]
 enabled = true
-site_url = "http://localhost:3000"
-additional_redirect_urls = ["trafexa://auth/callback", "http://localhost:3000/auth/callback"]
+site_url = "https://app.trafexa.com"
+additional_redirect_urls = ["trafexa://auth/callback", "https://staging.trafexa.com/auth/callback", "http://localhost:3000/auth/callback"]
 jwt_expiry = 3600
-enable_signup = true
+enable_signup = false
 
 [storage]
 enabled = true

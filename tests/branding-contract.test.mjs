@@ -6,7 +6,12 @@ import { join } from "node:path";
 function files(directory) {
   return readdirSync(directory).flatMap((entry) => {
     const path = join(directory, entry);
-    if (entry === "node_modules" || entry === ".git" || entry === "master-requirements.md") return [];
+    if (
+      entry === "node_modules" ||
+      entry === ".git" ||
+      entry === "master-requirements.md"
+    )
+      return [];
     return statSync(path).isDirectory() ? files(path) : [path];
   });
 }

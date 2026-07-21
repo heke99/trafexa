@@ -9,5 +9,7 @@ export async function GET(request: Request) {
     const supabase = await createServerSupabase();
     await supabase.auth.exchangeCodeForSession(code);
   }
-  return NextResponse.redirect(new URL(next.startsWith("/") ? next : "/onboarding", url.origin));
+  return NextResponse.redirect(
+    new URL(next.startsWith("/") ? next : "/onboarding", url.origin),
+  );
 }

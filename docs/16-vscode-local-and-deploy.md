@@ -76,4 +76,4 @@ npm ci
 npm run verify
 ```
 
-Databasen måste dessutom verifieras i en Docker-baserad lokal Supabase-miljö med `npm run supabase:reset`. En grön TypeScript-build ersätter inte ett faktiskt migrationstest.
+Databasen måste verifieras i ett separat Supabase Cloud CI/Test-projekt med `npm run cloud:verify`. En grön TypeScript-build ersätter inte ett faktiskt migration-, pgTAP- och RLS-test mot riktig Postgres.

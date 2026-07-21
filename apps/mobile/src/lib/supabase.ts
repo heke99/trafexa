@@ -5,14 +5,14 @@ const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
 const anonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
 
 if (!url || !anonKey) {
-  console.warn("Trafexa mobile: Supabase environment variables are missing.");
+  throw new Error("missing_mobile_supabase_environment");
 }
 
-export const supabase = createClient(url ?? "http://127.0.0.1:54321", anonKey ?? "missing", {
+export const supabase = createClient(url, anonKey, {
   auth: {
     storage: AsyncStorage,
     autoRefreshToken: true,
     persistSession: true,
-    detectSessionInUrl: false
-  }
+    detectSessionInUrl: false,
+  },
 });

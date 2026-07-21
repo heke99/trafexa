@@ -3,7 +3,7 @@
     "name": "Trafexa Driver",
     "slug": "trafexa-driver",
     "scheme": "trafexa",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "ios": {
@@ -12,14 +12,44 @@
       "infoPlist": {
         "NSLocationWhenInUseUsageDescription": "Trafexa använder din position under aktiva transportuppdrag.",
         "NSLocationAlwaysAndWhenInUseUsageDescription": "Trafexa använder bakgrundsposition under aktiva uppdrag.",
-        "NSCameraUsageDescription": "Trafexa använder kameran för leveransbevis och avvikelser."
+        "NSCameraUsageDescription": "Trafexa använder kameran för leveransbevis och avvikelser.",
+        "UIBackgroundModes": ["location", "remote-notification"]
       }
     },
     "android": {
       "package": "com.trafexa.driver",
-      "permissions": ["ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION", "ACCESS_BACKGROUND_LOCATION", "CAMERA"]
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "CAMERA"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#07111c"
+      }
     },
-    "plugins": ["expo-router", "expo-secure-store", "expo-location", "expo-camera"],
-    "experiments": { "typedRoutes": true }
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-location",
+      "expo-camera",
+      "expo-notifications"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "fallbackToCacheTimeout": 0
+    },
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#07111c"
+    }
   }
 }

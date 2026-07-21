@@ -8,9 +8,21 @@ export default function Page() {
       description="Separera kunddebitering och transportörsavräkning med versionslåsta prisavtal."
       primaryAction="Skapa prisavtal"
       items={[
-        {"title": "Fakturaunderlag", "description": "Klara charge lines efter genomförd transport.", "badge": "42 redo"},
-        {"title": "Avräkningar", "description": "Underlag till åkerier och förare.", "badge": "18 väntar"},
-        {"title": "Tvister & korrigeringar", "description": "Spårbara justeringar utan överskrivning.", "badge": "2 öppna"}
+        {
+          title: "Fakturaunderlag",
+          description: "Klara charge lines efter genomförd transport.",
+          badge: "Livedata",
+        },
+        {
+          title: "Avräkningar",
+          description: "Underlag till åkerier och förare.",
+          badge: "Livedata",
+        },
+        {
+          title: "Tvister & korrigeringar",
+          description: "Spårbara justeringar utan överskrivning.",
+          badge: "Livedata",
+        },
       ]}
     />
   );

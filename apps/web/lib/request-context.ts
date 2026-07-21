@@ -1,22 +1,33 @@
 import { randomUUID } from "node:crypto";
-import { headers } from "next/headers";
 
 export interface RequestContext {
   requestId: string;
   correlationId: string;
   idempotencyKey: string | null;
   authorization: string | null;
+  apiKey: string | null;
   organizationId: string | null;
+  ipAddress: string | null;
+  userAgent: string | null;
 }
 
-export async function getRequestContext(): Promise<RequestContext> {
-  const requestHeaders = await headers();
-  const requestId = requestHeaders.get("x-request-id") ?? `req_${randomUUID()}`;
+export function getRequestContext(request: Request): RequestContext {
+  const requestId =
+    request.headers.get("x-request-id") ?? `req_${randomUUID()}`;
+  const authorization = request.headers.get("authorization");
+  const bearer = authorization?.startsWith("Bearer ")
+    ? authorization.slice(7).trim()
+    : null;
+  const explicitApiKey = request.headers.get("x-api-key");
   return {
     requestId,
-    correlationId: requestHeaders.get("x-correlation-id") ?? requestId,
-    idempotencyKey: requestHeaders.get("idempotency-key"),
-    authorization: requestHeaders.get("authorization"),
-    organizationId: requestHeaders.get("x-organization-id")
+    correlationId: request.headers.get("x-correlation-id") ?? requestId,
+    idempotencyKey: request.headers.get("idempotency-key"),
+    authorization,
+    apiKey: explicitApiKey ?? (bearer?.startsWith("tfk_") ? bearer : null),
+    organizationId: request.headers.get("x-organization-id"),
+    ipAddress:
+      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null,
+    userAgent: request.headers.get("user-agent"),
   };
 }

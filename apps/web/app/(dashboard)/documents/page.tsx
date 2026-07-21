@@ -8,9 +8,21 @@ export default function Page() {
       description="Privata, versionshanterade transportdokument, incidentbilder och leveransbevis."
       primaryAction="Ladda upp dokument"
       items={[
-        {"title": "Leveransbevis", "description": "Signatur, foto, GPS och mottagare.", "badge": "97,4% klara"},
-        {"title": "Transportdokument", "description": "CMR, instruktioner och kundbilagor.", "badge": "286 filer"},
-        {"title": "Virusskanning", "description": "Karantän och säker publicering.", "badge": "0 blockerade"}
+        {
+          title: "Leveransbevis",
+          description: "Signatur, foto, GPS och mottagare.",
+          badge: "Livedata",
+        },
+        {
+          title: "Transportdokument",
+          description: "CMR, instruktioner och kundbilagor.",
+          badge: "Livedata",
+        },
+        {
+          title: "Virusskanning",
+          description: "Karantän och säker publicering.",
+          badge: "Livedata",
+        },
       ]}
     />
   );

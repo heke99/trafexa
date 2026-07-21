@@ -5,7 +5,9 @@ function LoginFallback() {
   return (
     <main className="auth-shell" aria-busy="true">
       <section className="auth-copy">
-        <div className="brand"><span className="brand-mark">T</span>Trafexa</div>
+        <div className="brand">
+          <span className="brand-mark">T</span>Trafexa
+        </div>
         <div className="eyebrow">Transport automation</div>
         <h1>Från order till leveransbevis utan dubbelarbete.</h1>
       </section>

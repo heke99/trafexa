@@ -1,28 +1,67 @@
 name: Trafexa CI
-
 on:
-  push:
-    branches: [main]
+  push: { branches: [main] }
   pull_request:
-
 permissions:
   contents: read
-
+  security-events: write
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
       NEXT_PUBLIC_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiJ9.example.signature
       SUPABASE_SERVICE_ROLE_KEY: ci-placeholder-only
+      EXPO_PUBLIC_SUPABASE_URL: https://example.supabase.co
+      EXPO_PUBLIC_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiJ9.example.signature
+      EXPO_PUBLIC_TRAFEXA_API_BASE_URL: https://example.invalid/api/v1
+      API_ALLOWED_ORIGIN: https://app.trafexa.com
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
+        with: { node-version: 22, cache: npm }
       - run: npm ci --ignore-scripts
-      - run: npm run test
-      - run: npm run typecheck
-      - run: npm run build
+      - run: npm run verify
+      - run: npm run audit:production
+      - uses: gitleaks/gitleaks-action@v2
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+
+  supabase-cloud:
+    if: ${{ secrets.SUPABASE_CI_ACCESS_TOKEN != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    needs: verify
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_CI_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_CI_PROJECT_REF }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_CI_DB_PASSWORD }}
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_CI_DB_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: sudo apt-get update && sudo apt-get install -y postgresql-client libtap-parser-sourcehandler-pgtap-perl
+      - run: npm ci --ignore-scripts
+      - run: npm run cloud:verify
+
+  staging-acceptance:
+    if: ${{ github.ref == 'refs/heads/main' && secrets.TRAFEXA_TEST_API_BASE_URL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: [verify, supabase-cloud]
+    env:
+      TRAFEXA_TEST_API_BASE_URL: ${{ secrets.TRAFEXA_TEST_API_BASE_URL }}
+      TRAFEXA_TEST_OFFER_ID: ${{ secrets.TRAFEXA_TEST_OFFER_ID }}
+      TRAFEXA_TEST_DRIVER_TOKEN: ${{ secrets.TRAFEXA_TEST_DRIVER_TOKEN }}
+      TRAFEXA_TEST_ORGANIZATION_ID: ${{ secrets.TRAFEXA_TEST_ORGANIZATION_ID }}
+      TRAFEXA_TEST_EXPECTED_VERSION: ${{ secrets.TRAFEXA_TEST_EXPECTED_VERSION }}
+      TRAFEXA_TEST_TENANT_A_TOKEN: ${{ secrets.TRAFEXA_TEST_TENANT_A_TOKEN }}
+      TRAFEXA_TEST_TENANT_B_ID: ${{ secrets.TRAFEXA_TEST_TENANT_B_ID }}
+      TRAFEXA_TEST_TENANT_B_TRANSPORT_ID: ${{ secrets.TRAFEXA_TEST_TENANT_B_TRANSPORT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm run cloud:test:tenant
+      - run: npm run cloud:test:concurrency

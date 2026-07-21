@@ -8,9 +8,21 @@ export default function Page() {
       description="Hantera godkända transportörer, avtal, geografier, SLA och prestation."
       primaryAction="Bjud in åkeri"
       items={[
-        {"title": "Godkända åkerier", "description": "Privata leverantörsnätverk per tenant.", "badge": "18 aktiva"},
-        {"title": "Avtal", "description": "Pris- och kapacitetsvillkor med giltighetsperiod.", "badge": "24 versioner"},
-        {"title": "Prestation", "description": "Punktlighet, acceptansgrad och avvikelsehistorik.", "badge": "96,1% SLA"}
+        {
+          title: "Godkända åkerier",
+          description: "Privata leverantörsnätverk per tenant.",
+          badge: "Livedata",
+        },
+        {
+          title: "Avtal",
+          description: "Pris- och kapacitetsvillkor med giltighetsperiod.",
+          badge: "Livedata",
+        },
+        {
+          title: "Prestation",
+          description: "Punktlighet, acceptansgrad och avvikelsehistorik.",
+          badge: "Livedata",
+        },
       ]}
     />
   );

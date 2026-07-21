@@ -1,31 +1,47 @@
-import { assignmentEventSchema } from "@trafexa/api";
-import { errorResponse, json } from "../../../../../../lib/http";
-import { getRequestContext } from "../../../../../../lib/request-context";
-import { createUserClient } from "../../../../../../lib/supabase";
-
-export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
-  const context = await getRequestContext();
-  const { id } = await params;
-  const body: unknown = await request.json().catch(() => null);
-  const parsed = assignmentEventSchema.safeParse(body);
-  if (!parsed.success) {
-    return errorResponse("validation_failed", "The request payload is invalid.", context.requestId, 422, { issues: parsed.error.issues });
-  }
-
-  const client = createUserClient(context.authorization);
-  const { data, error } = await client.schema("dispatch").rpc("submit_assignment_event", {
-    p_assignment_id: id,
-    p_event_type: parsed.data.eventType,
-    p_client_event_id: parsed.data.clientEventId,
-    p_device_id: parsed.data.deviceId,
-    p_sequence_number: parsed.data.sequenceNumber,
-    p_occurred_at_device: parsed.data.occurredAtDevice,
-    p_payload_version: parsed.data.payloadVersion,
-    p_payload: parsed.data.payload
-  });
-  if (error) {
-    return errorResponse("assignment_event_failed", "The assignment event could not be processed.", context.requestId, 409, { database: error.message });
-  }
-  const accepted = Boolean(data?.accepted);
-  return json(data, context.requestId, { status: accepted ? 202 : 409 });
+import { assignmentEventCommandSchema } from "@trafexa/api";
+import { apiRpc } from "@web/lib/api-rpc";
+import { withPrincipal, rpcError, rpcJson } from "@web/lib/route-execution";
+import { parseJson } from "@web/lib/route-helpers";
+export async function POST(
+  request: Request,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  return withPrincipal(
+    request,
+    async (principal, context) => {
+      const { id } = await params;
+      const body = await parseJson(
+        request,
+        assignmentEventCommandSchema,
+        context,
+      );
+      if (body instanceof Response) return body;
+      const { data, error } = await apiRpc(
+        principal.client,
+        "submit_assignment_event_command",
+        {
+          p_organization_id: principal.organizationId,
+          p_assignment_id: id,
+          p_client_event_id: body.clientEventId,
+          p_event_type: body.eventType,
+          p_to_status: body.toStatus,
+          p_sequence_number: body.sequenceNumber,
+          p_occurred_at_device: body.occurredAtDevice,
+          p_expected_transport_version: body.expectedTransportVersion,
+          p_payload: body.payload,
+          p_actor_user_id: principal.actorUserId,
+        },
+      );
+      return error
+        ? rpcError(error, context, "assignment_event_failed")
+        : rpcJson(
+            data,
+            context,
+            (data as { accepted?: boolean } | null)?.accepted === true
+              ? 202
+              : 409,
+          );
+    },
+    true,
+  );
 }
