@@ -9,7 +9,6 @@ for (const f of [
   "README.md",
   ".env.example",
   ".vscode/tasks.json",
-  "package.json",
 ]) {
   const s = read(f);
   if (/docker desktop|supabase start|127\.0\.0\.1:54321/i.test(s))

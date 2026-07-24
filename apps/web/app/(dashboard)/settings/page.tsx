@@ -21,7 +21,7 @@ export default function Page() {
         {
           title: "Workflowversioner",
           description: "Publicerade versioner låses per transport.",
-          badge: "Livedata",
+          badge: "API-anslutning krävs",
         },
       ]}
     />

@@ -11,18 +11,18 @@ export default function Page() {
         {
           title: "Pågående körningar",
           description: "Broadcast, sekventiell och vågbaserad dispatch.",
-          badge: "Livedata",
+          badge: "API-anslutning krävs",
         },
         {
           title: "Erbjudanden",
           description:
             "Aktiva erbjudanden med nedräkning och idempotent acceptans.",
-          badge: "Livedata",
+          badge: "API-anslutning krävs",
         },
         {
           title: "Eskaleringar",
           description: "Utökad radie, externa åkerier eller manuell hantering.",
-          badge: "Livedata",
+          badge: "API-anslutning krävs",
         },
       ]}
     />

@@ -38,7 +38,15 @@
     "cloud:test:concurrency": "node scripts/cloud-concurrency-test.mjs",
     "cloud:test:tenant": "node scripts/cloud-tenant-isolation-test.mjs",
     "backup:verify": "bash scripts/verify-backup-restore.sh",
-    "audit:production": "npm audit --omit=dev --audit-level=high"
+    "audit:production": "npm audit --omit=dev --audit-level=high",
+    "supabase:start": "npx --yes supabase start",
+    "supabase:stop": "npx --yes supabase stop",
+    "supabase:reset": "npx --yes supabase db reset --local",
+    "supabase:status": "npx --yes supabase status",
+    "supabase:test": "npx --yes supabase test db",
+    "supabase:types:local": "npx --yes supabase gen types typescript --local > packages/api/src/database.types.ts",
+    "test:canonical": "node --experimental-strip-types --test tests/canonical-runtime-contract.test.mjs",
+    "verify:p0": "bash scripts/verify-canonical-p0.sh"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

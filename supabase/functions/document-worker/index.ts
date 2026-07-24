@@ -13,8 +13,8 @@ async function scanFile(
   filename: string,
   mimeType: string,
 ): Promise<boolean> {
-  const url = Deno.env.get("TRAFEXA_MALWARE_SCANNER_URL");
-  const token = Deno.env.get("TRAFEXA_MALWARE_SCANNER_TOKEN");
+  const url = Deno.env.get("TRAFEXA_DOCUMENT_SCANNER_URL");
+  const token = Deno.env.get("TRAFEXA_DOCUMENT_SCANNER_TOKEN");
   if (!url || !token) throw new Error("scanner_not_configured");
   const response = await fetch(url, {
     method: "POST",

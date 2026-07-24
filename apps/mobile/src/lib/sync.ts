@@ -2,33 +2,44 @@ import { apiRequest, TrafexaApiError } from "./api";
 import {
   getSyncableEvents,
   pruneSyncedEvents,
+  rebaseFollowingEvents,
   updateEvent,
 } from "./offline-queue";
 
-export async function syncOfflineEvents(): Promise<{
-  accepted: number;
-  rejected: number;
-  retrying: number;
-}> {
+type AssignmentEventResult = {
+  accepted: boolean;
+  reason?: string;
+  assignment_version?: number;
+  current_assignment_version?: number;
+};
+
+let activeSync: Promise<{ accepted: number; rejected: number; retrying: number }> | null = null;
+
+async function runSync(): Promise<{ accepted: number; rejected: number; retrying: number }> {
   const events = await getSyncableEvents();
-  let accepted = 0,
-    rejected = 0,
-    retrying = 0;
+  const blockedAssignments = new Set<string>();
+  let accepted = 0;
+  let rejected = 0;
+  let retrying = 0;
+
   for (const event of events) {
+    if (blockedAssignments.has(event.assignmentId)) continue;
     await updateEvent(event.clientEventId, { syncStatus: "syncing" });
     try {
-      const result = await apiRequest<{ accepted: boolean; reason?: string }>(
+      const result = await apiRequest<AssignmentEventResult>(
         `/api/v1/assignments/${event.assignmentId}/status-events`,
         {
           method: "POST",
           body: JSON.stringify({
             clientEventId: event.clientEventId,
             eventType: event.eventType,
-            toStatus: event.toStatus,
+            deviceId: event.deviceId,
+            stopId: event.stopId,
             sequenceNumber: event.sequenceNumber,
             occurredAtDevice: event.occurredAtDevice,
-            expectedTransportVersion: event.expectedTransportVersion,
-            payload: { ...event.payload, deviceId: event.deviceId },
+            expectedAssignmentVersion: event.expectedAssignmentVersion,
+            payloadSchemaVersion: event.payloadSchemaVersion,
+            payload: event.payload,
           }),
         },
       );
@@ -37,18 +48,29 @@ export async function syncOfflineEvents(): Promise<{
           syncStatus: "accepted",
           receivedAtServer: new Date().toISOString(),
           lastErrorCode: null,
+          serverReason: null,
         });
-        accepted++;
+        if (typeof result.assignment_version === "number") {
+          await rebaseFollowingEvents(
+            event.assignmentId,
+            event.sequenceNumber,
+            result.assignment_version,
+          );
+        }
+        accepted += 1;
       } else {
         await updateEvent(event.clientEventId, {
           syncStatus: "business_rejected",
           lastErrorCode: result.reason ?? "business_rejected",
+          serverReason: result.reason ?? "business_rejected",
         });
-        rejected++;
+        blockedAssignments.add(event.assignmentId);
+        rejected += 1;
       }
     } catch (error) {
       const retryable =
         !(error instanceof TrafexaApiError) ||
+        error.status === 408 ||
         error.status === 429 ||
         error.status >= 500;
       const retryCount = event.retryCount + 1;
@@ -61,7 +83,7 @@ export async function syncOfflineEvents(): Promise<{
           lastErrorCode:
             error instanceof TrafexaApiError ? error.code : "network_error",
         });
-        retrying++;
+        retrying += 1;
       } else {
         await updateEvent(event.clientEventId, {
           syncStatus: retryable ? "dead_letter" : "business_rejected",
@@ -69,10 +91,19 @@ export async function syncOfflineEvents(): Promise<{
           lastErrorCode:
             error instanceof TrafexaApiError ? error.code : "network_error",
         });
-        rejected++;
+        rejected += 1;
       }
+      blockedAssignments.add(event.assignmentId);
     }
   }
   await pruneSyncedEvents();
   return { accepted, rejected, retrying };
+}
+
+export async function syncOfflineEvents() {
+  if (activeSync) return activeSync;
+  activeSync = runSync().finally(() => {
+    activeSync = null;
+  });
+  return activeSync;
 }

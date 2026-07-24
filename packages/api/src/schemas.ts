@@ -122,7 +122,7 @@ export const finalizeDocumentSchema = z.object({
 export const proofOfDeliverySchema = z.object({
   recipientName: z.string().min(1).max(200),
   signatureDocumentId: uuidSchema.optional(),
-  documentIds: z.array(uuidSchema).max(20).default([]),
+  documentIds: z.array(uuidSchema).min(1).max(20),
   latitude: z.number().min(-90).max(90).optional(),
   longitude: z.number().min(-180).max(180).optional(),
   deliveredAt: z.string().datetime({ offset: true }),
@@ -176,12 +176,34 @@ export const driverAvailabilitySchema = z.object({
   availableUntil: z.string().datetime({ offset: true }).optional(),
 });
 
+export const assignmentEventTypeSchema = z.enum([
+  "en_route_to_pickup",
+  "arrived_at_pickup",
+  "loading",
+  "loaded",
+  "en_route_to_delivery",
+  "arrived_at_delivery",
+  "unloading",
+  "delivered",
+  "delivery_failed",
+]);
+
 export const assignmentEventCommandSchema = z.object({
   clientEventId: z.string().min(8).max(200),
-  eventType: z.string().min(2).max(120),
-  toStatus: z.string().min(2).max(120),
+  eventType: assignmentEventTypeSchema,
+  deviceId: z.string().min(8).max(200),
+  stopId: uuidSchema.nullable().default(null),
   sequenceNumber: z.number().int().positive(),
   occurredAtDevice: z.string().datetime({ offset: true }),
-  expectedTransportVersion: z.number().int().nonnegative(),
+  expectedAssignmentVersion: z.number().int().positive(),
+  payloadSchemaVersion: z.number().int().positive().default(1),
   payload: z.record(z.string(), z.unknown()).default({}),
+});
+
+export const transportTransitionSchema = z.object({
+  expectedVersion: z.number().int().nonnegative(),
+});
+
+export const completeAssignmentSchema = z.object({
+  expectedAssignmentVersion: z.number().int().positive(),
 });

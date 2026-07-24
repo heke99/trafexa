@@ -11,17 +11,17 @@ export default function Page() {
         {
           title: "Leveransbevis",
           description: "Signatur, foto, GPS och mottagare.",
-          badge: "Livedata",
+          badge: "API-anslutning krävs",
         },
         {
           title: "Transportdokument",
           description: "CMR, instruktioner och kundbilagor.",
-          badge: "Livedata",
+          badge: "API-anslutning krävs",
         },
         {
           title: "Virusskanning",
           description: "Karantän och säker publicering.",
-          badge: "Livedata",
+          badge: "API-anslutning krävs",
         },
       ]}
     />

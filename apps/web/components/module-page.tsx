@@ -21,9 +21,8 @@ export function ModulePage({
           <h1>{title}</h1>
           <p className="subtitle">{description}</p>
         </div>
-        <div className="actions">
-          <button className="btn">Exportera</button>
-          <button className="btn primary">{primaryAction}</button>
+        <div className="actions" aria-label="Modulstatus">
+          <span className="pill neutral">{primaryAction} ansluts till canonical API</span>
         </div>
       </div>
       <section className="card">

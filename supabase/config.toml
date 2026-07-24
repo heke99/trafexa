@@ -14,7 +14,7 @@ enabled = true
 site_url = "https://app.trafexa.com"
 additional_redirect_urls = ["trafexa://auth/callback", "https://staging.trafexa.com/auth/callback", "http://localhost:3000/auth/callback"]
 jwt_expiry = 3600
-enable_signup = false
+enable_signup = true
 
 [storage]
 enabled = true

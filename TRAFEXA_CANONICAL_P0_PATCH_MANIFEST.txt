@@ -1,0 +1,57 @@
+TRAFEXA CANONICAL P0 PATCH MANIFEST
+Generated: 2026-07-24
+
+Added files: 15
+  + TRAFEXA_CANONICAL_P0_PATCH_MANIFEST.txt
+  + TRAFEXA_CANONICAL_P0_PATCH_REPORT.md
+  + apps/web/app/api/v1/assignments/[id]/complete/route.ts
+  + apps/web/app/api/v1/transport-orders/[id]/complete/route.ts
+  + apps/web/app/api/v1/transport-orders/[id]/confirm/route.ts
+  + apps/web/app/api/v1/transport-orders/[id]/ready-for-dispatch/route.ts
+  + apps/web/app/api/v1/transport-orders/[id]/validate/route.ts
+  + apps/web/app/reset-password/page.tsx
+  + apps/web/lib/safe-redirect.ts
+  + packages/api/src/rpc-contracts.ts
+  + packages/api/src/url.ts
+  + scripts/verify-canonical-p0.sh
+  + supabase/migrations/20260724000100_canonical_p0_runtime_fixes.sql
+  + supabase/tests/003_canonical_p0_runtime.test.sql
+  + tests/canonical-runtime-contract.test.mjs
+
+Modified files: 34
+  ~ .env.example
+  ~ apps/mobile/app/active.tsx
+  ~ apps/mobile/src/lib/api.ts
+  ~ apps/mobile/src/lib/offline-queue.ts
+  ~ apps/mobile/src/lib/sync.ts
+  ~ apps/mobile/src/lib/tracking.ts
+  ~ apps/web/app/(dashboard)/billing/page.tsx
+  ~ apps/web/app/(dashboard)/carriers/page.tsx
+  ~ apps/web/app/(dashboard)/customers/page.tsx
+  ~ apps/web/app/(dashboard)/dispatch/page.tsx
+  ~ apps/web/app/(dashboard)/documents/page.tsx
+  ~ apps/web/app/(dashboard)/fleet/page.tsx
+  ~ apps/web/app/(dashboard)/integrations/page.tsx
+  ~ apps/web/app/(dashboard)/settings/page.tsx
+  ~ apps/web/app/(dashboard)/transports/page.tsx
+  ~ apps/web/app/api/v1/assignments/[id]/proof-of-delivery/route.ts
+  ~ apps/web/app/api/v1/assignments/[id]/status-events/route.ts
+  ~ apps/web/app/api/v1/offers/[id]/accept/route.ts
+  ~ apps/web/app/api/v1/transport-orders/[id]/dispatch/route.ts
+  ~ apps/web/app/auth/callback/route.ts
+  ~ apps/web/app/globals.css
+  ~ apps/web/app/login/login-form.tsx
+  ~ apps/web/app/onboarding/page.tsx
+  ~ apps/web/components/app-shell.tsx
+  ~ apps/web/components/module-page.tsx
+  ~ apps/web/lib/api-rpc.ts
+  ~ docs/06-openapi.yaml
+  ~ package.json
+  ~ packages/api/src/index.ts
+  ~ packages/api/src/schemas.ts
+  ~ scripts/check-production-security.mjs
+  ~ scripts/generate-openapi.mjs
+  ~ supabase/config.toml
+  ~ supabase/functions/document-worker/index.ts
+
+Removed files: 0

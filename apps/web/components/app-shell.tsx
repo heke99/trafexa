@@ -75,7 +75,7 @@ export function AppShell({
             </div>
           </div>
           <div className="pill">
-            <Activity size={13} /> Alla system fungerar
+            <Activity size={13} /> Status verifieras via readiness
           </div>
         </header>
         <div className="content">{children}</div>

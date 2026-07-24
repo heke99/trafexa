@@ -12,17 +12,17 @@ export default function Page() {
           title: "Orderinkorg",
           description:
             "API-, fil- och manuellt skapade order väntar på validering.",
-          badge: "Livedata",
+          badge: "API-anslutning krävs",
         },
         {
           title: "Aktiva transporter",
           description: "Tilldelade och pågående uppdrag med live-ETA.",
-          badge: "Livedata",
+          badge: "API-anslutning krävs",
         },
         {
           title: "Avvikelser",
           description: "Förseningar, misslyckade leveranser och korrigeringar.",
-          badge: "Livedata",
+          badge: "API-anslutning krävs",
         },
       ]}
     />

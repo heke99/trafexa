@@ -456,3 +456,6 @@ h1 {
     margin-top: 10px;
   }
 }
+
+.legal-check { display: flex !important; flex-direction: row !important; align-items: flex-start; gap: 10px; color: #cbd5e1; line-height: 1.45; }
+.legal-check input { width: auto !important; margin-top: 3px; }

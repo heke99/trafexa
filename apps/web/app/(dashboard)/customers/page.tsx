@@ -11,7 +11,7 @@ export default function Page() {
         {
           title: "Aktiva kunder",
           description: "Kundspecifika workflows, SLA och prisavtal.",
-          badge: "Livedata",
+          badge: "API-anslutning krävs",
         },
         {
           title: "Bokningsmallar",
@@ -21,7 +21,7 @@ export default function Page() {
         {
           title: "Portalåtkomst",
           description: "Avgränsad åtkomst till egna transporter och dokument.",
-          badge: "Livedata",
+          badge: "API-anslutning krävs",
         },
       ]}
     />

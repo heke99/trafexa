@@ -34,9 +34,17 @@ export async function POST(
           p_idempotency_key: context.idempotencyKey,
         },
       );
-      return error
-        ? rpcError(error, context, "pod_submit_failed")
-        : rpcJson(data, context, 201);
+      if (error) return rpcError(error, context, "pod_submit_failed");
+      const payload = data as
+        | { data?: { verification_status?: string }; verification_status?: string }
+        | null;
+      const verificationStatus =
+        payload?.data?.verification_status ?? payload?.verification_status;
+      return rpcJson(
+        data,
+        context,
+        verificationStatus === "pending_scan" ? 202 : 201,
+      );
     },
     true,
   );

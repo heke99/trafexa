@@ -11,17 +11,17 @@ export default function Page() {
         {
           title: "API-klienter",
           description: "Scopes, rotation, rate limiting och audit.",
-          badge: "Livedata",
+          badge: "API-anslutning krävs",
         },
         {
           title: "Webhooks",
           description: "Signerade leveranser med retry och replay.",
-          badge: "Livedata",
+          badge: "API-anslutning krävs",
         },
         {
           title: "Importjobb",
           description: "CSV/XLSX/SFTP med preview och rollback.",
-          badge: "Livedata",
+          badge: "API-anslutning krävs",
         },
       ]}
     />

@@ -11,17 +11,17 @@ export default function Page() {
         {
           title: "Fakturaunderlag",
           description: "Klara charge lines efter genomförd transport.",
-          badge: "Livedata",
+          badge: "API-anslutning krävs",
         },
         {
           title: "Avräkningar",
           description: "Underlag till åkerier och förare.",
-          badge: "Livedata",
+          badge: "API-anslutning krävs",
         },
         {
           title: "Tvister & korrigeringar",
           description: "Spårbara justeringar utan överskrivning.",
-          badge: "Livedata",
+          badge: "API-anslutning krävs",
         },
       ]}
     />

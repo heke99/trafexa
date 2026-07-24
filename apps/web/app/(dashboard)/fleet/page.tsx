@@ -11,17 +11,17 @@ export default function Page() {
         {
           title: "Förare",
           description: "Tillgänglighet, arbetstid och behörigheter.",
-          badge: "Livedata",
+          badge: "API-anslutning krävs",
         },
         {
           title: "Fordon",
           description: "Kapacitet, utrustning och miljöklass.",
-          badge: "Livedata",
+          badge: "API-anslutning krävs",
         },
         {
           title: "Certifikat",
           description: "Versionshanterade intyg och utgångsbevakning.",
-          badge: "Livedata",
+          badge: "API-anslutning krävs",
         },
       ]}
     />

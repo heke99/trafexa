@@ -11,17 +11,17 @@ export default function Page() {
         {
           title: "Godkända åkerier",
           description: "Privata leverantörsnätverk per tenant.",
-          badge: "Livedata",
+          badge: "API-anslutning krävs",
         },
         {
           title: "Avtal",
           description: "Pris- och kapacitetsvillkor med giltighetsperiod.",
-          badge: "Livedata",
+          badge: "API-anslutning krävs",
         },
         {
           title: "Prestation",
           description: "Punktlighet, acceptansgrad och avvikelsehistorik.",
-          badge: "Livedata",
+          badge: "API-anslutning krävs",
         },
       ]}
     />
